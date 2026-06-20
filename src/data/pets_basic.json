@@ -1,0 +1,3602 @@
+[
+  {
+    "number": "NO001",
+    "name_cn": "迪莫",
+    "name_en": "Dimo",
+    "type": "Light",
+    "total_stats": 450,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO002",
+    "name_cn": "喵喵",
+    "name_en": "Miaomiao",
+    "type": "Grass",
+    "total_stats": 364,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO003",
+    "name_cn": "喵呜",
+    "name_en": "Miaowu",
+    "type": "Grass",
+    "total_stats": 485,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO004",
+    "name_cn": "魔力猫",
+    "name_en": "Molimao",
+    "type": "Grass",
+    "total_stats": 606,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO005",
+    "name_cn": "火花",
+    "name_en": "Huohua",
+    "type": "Fire",
+    "total_stats": 376,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO006",
+    "name_cn": "焰火",
+    "name_en": "Yanhuo",
+    "type": "Fire",
+    "total_stats": 501,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO007",
+    "name_cn": "火神",
+    "name_en": "Huoshen",
+    "type": "Fire",
+    "total_stats": 626,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO008",
+    "name_cn": "水蓝蓝",
+    "name_en": "Shuilanlan",
+    "type": "Water",
+    "total_stats": 367,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO009",
+    "name_cn": "波波拉",
+    "name_en": "Bobola",
+    "type": "Water",
+    "total_stats": 490,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO010",
+    "name_cn": "水灵",
+    "name_en": "Shuiling",
+    "type": "Water",
+    "total_stats": 612,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO011",
+    "name_cn": "鸭吉吉",
+    "name_en": "Yajiji",
+    "type": "Normal",
+    "total_stats": 505,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO012",
+    "name_cn": "蹦蹦种子",
+    "name_en": "Bengbengzhongzi",
+    "type": "Grass / Poison",
+    "total_stats": 351,
+    "form_stage": "Ⅰ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO013",
+    "name_cn": "蹦蹦草",
+    "name_en": "Bengbengcao",
+    "type": "Grass / Poison",
+    "total_stats": 467,
+    "form_stage": "Ⅱ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO014",
+    "name_cn": "蹦蹦花",
+    "name_en": "Bengbenghua",
+    "type": "Grass / Poison",
+    "total_stats": 585,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO015",
+    "name_cn": "蒲公英",
+    "name_en": "Pugongying",
+    "type": "Grass",
+    "total_stats": 493,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO016",
+    "name_cn": "蒲公英娃娃",
+    "name_en": "Pugongyingwawa",
+    "type": "Grass",
+    "total_stats": 618,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO017",
+    "name_cn": "圆眼蜘蛛",
+    "name_en": "Yuanyanzhizhu",
+    "type": "Bug",
+    "total_stats": 356,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO018",
+    "name_cn": "尖角蜘蛛",
+    "name_en": "Jianjiaozhizhu",
+    "type": "Bug / Poison",
+    "total_stats": 474,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO019",
+    "name_cn": "芋香巨角蛛",
+    "name_en": "Yuxiangjujiaozhu",
+    "type": "Bug / Poison",
+    "total_stats": 594,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO020",
+    "name_cn": "奇丽草",
+    "name_en": "Qilicao",
+    "type": "Grass",
+    "total_stats": 372,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO021",
+    "name_cn": "奇丽叶",
+    "name_en": "Qiliye",
+    "type": "Grass",
+    "total_stats": 498,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO022",
+    "name_cn": "奇丽花",
+    "name_en": "Qilihua",
+    "type": "Grass",
+    "total_stats": 621,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO023",
+    "name_cn": "冬羽雀",
+    "name_en": "Dongyuque",
+    "type": "Flying",
+    "total_stats": 478,
+    "form_stage": "Ⅱ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO024",
+    "name_cn": "岚鸟",
+    "name_en": "Lanniao",
+    "type": "Flying",
+    "total_stats": 598,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO028",
+    "name_cn": "恶魔叮",
+    "name_en": "Emoding",
+    "type": "Dark / Flying",
+    "total_stats": 486,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO029",
+    "name_cn": "叮叮恶魔",
+    "name_en": "Dingdingemo",
+    "type": "Dark / Flying",
+    "total_stats": 486,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO030",
+    "name_cn": "锤头鹳",
+    "name_en": "Chuitouguan",
+    "type": "Water / Flying",
+    "total_stats": 624,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO031",
+    "name_cn": "护主犬",
+    "name_en": "Huzhuquan",
+    "type": "Fire",
+    "total_stats": 494,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO032",
+    "name_cn": "音速犬",
+    "name_en": "Yinsuquan",
+    "type": "Fire",
+    "total_stats": 618,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO033",
+    "name_cn": "恶魔狼",
+    "name_en": "Emolang",
+    "type": "Dark",
+    "total_stats": 542,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO034",
+    "name_cn": "伊贝儿",
+    "name_en": "Yibeier",
+    "type": "Grass",
+    "total_stats": 484,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO035",
+    "name_cn": "伊贝粉粉",
+    "name_en": "Yibeifenfen",
+    "type": "Grass",
+    "total_stats": 484,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO036",
+    "name_cn": "锥尾羊",
+    "name_en": "Zhuiweiyang",
+    "type": "Ghost",
+    "total_stats": 371,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO037",
+    "name_cn": "铃兰羊",
+    "name_en": "Linglanyang",
+    "type": "Ghost",
+    "total_stats": 496,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO038",
+    "name_cn": "花影羚羊",
+    "name_en": "Huayinglingyang",
+    "type": "Ghost / Dark",
+    "total_stats": 596,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO039",
+    "name_cn": "板板壳",
+    "name_en": "Banbanke",
+    "type": "Water",
+    "total_stats": 372,
+    "form_stage": "Ⅰ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO040",
+    "name_cn": "咔咔壳",
+    "name_en": "Kakake",
+    "type": "Water",
+    "total_stats": 496,
+    "form_stage": "Ⅱ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO041",
+    "name_cn": "水泡壳",
+    "name_en": "Shuipaoke",
+    "type": "Water",
+    "total_stats": 577,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO042",
+    "name_cn": "小草虫",
+    "name_en": "Xiaocaochong",
+    "type": "Grass / Bug",
+    "total_stats": 369,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO043",
+    "name_cn": "草衣虫",
+    "name_en": "Caoyichong",
+    "type": "Grass / Bug",
+    "total_stats": 490,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO044",
+    "name_cn": "花衣蝶",
+    "name_en": "Huayidie",
+    "type": "Grass / Bug",
+    "total_stats": 614,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO045",
+    "name_cn": "一窝蜂",
+    "name_en": "Yiwofeng",
+    "type": "Grass / Flying",
+    "total_stats": 257,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO046",
+    "name_cn": "黄蜂后",
+    "name_en": "Huangfenghou",
+    "type": "Grass / Flying",
+    "total_stats": 343,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO047",
+    "name_cn": "花魁蜂后",
+    "name_en": "Huakuifenghou",
+    "type": "Grass / Flying",
+    "total_stats": 428,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO048",
+    "name_cn": "小灵面",
+    "name_en": "Xiaolingmian",
+    "type": "Ghost",
+    "total_stats": 361,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO049",
+    "name_cn": "暗影灵面",
+    "name_en": "Anyinglingmian",
+    "type": "Ghost",
+    "total_stats": 481,
+    "form_stage": "Ⅱ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO050",
+    "name_cn": "幽冥眼",
+    "name_en": "Youmingyan",
+    "type": "Ghost",
+    "total_stats": 602,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO051",
+    "name_cn": "小独角兽",
+    "name_en": "Xiaodujiaoshou",
+    "type": "Light",
+    "total_stats": 483,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO052",
+    "name_cn": "白金独角兽",
+    "name_en": "Baijindujiaoshou",
+    "type": "Light",
+    "total_stats": 483,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO053",
+    "name_cn": "地鼠",
+    "name_en": "Dishu",
+    "type": "Ground",
+    "total_stats": 322,
+    "form_stage": "Ⅰ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO054",
+    "name_cn": "遁鼠",
+    "name_en": "Dunshu",
+    "type": "Ground",
+    "total_stats": 428,
+    "form_stage": "Ⅱ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO055",
+    "name_cn": "遁地鼠",
+    "name_en": "Dundishu",
+    "type": "Ground",
+    "total_stats": 536,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO056",
+    "name_cn": "小甲虫",
+    "name_en": "Xiaojiachong",
+    "type": "Bug",
+    "total_stats": 499,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO057",
+    "name_cn": "铠甲虫",
+    "name_en": "Kaijiachong",
+    "type": "Bug",
+    "total_stats": 625,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO058",
+    "name_cn": "阿米亚特",
+    "name_en": "Amiyate",
+    "type": "Ground",
+    "total_stats": 370,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO059",
+    "name_cn": "阿米樱",
+    "name_en": "Amiying",
+    "type": "Ground",
+    "total_stats": 473,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO060",
+    "name_cn": "罗隐",
+    "name_en": "Luoyin",
+    "type": "Ground",
+    "total_stats": 619,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO061",
+    "name_cn": "绿草精灵",
+    "name_en": "L",
+    "type": "Grass / Psychic",
+    "total_stats": 455,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO062",
+    "name_cn": "魔草巫灵",
+    "name_en": "Mocaowuling",
+    "type": "Grass / Psychic",
+    "total_stats": 567,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO063",
+    "name_cn": "记忆石",
+    "name_en": "Jiyishi",
+    "type": "Ground",
+    "total_stats": 589,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO064",
+    "name_cn": "幽影树",
+    "name_en": "Youyingshu",
+    "type": "Ghost / Grass",
+    "total_stats": 588,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO065",
+    "name_cn": "忽幽狸",
+    "name_en": "Huyouli",
+    "type": "Ghost / Poison",
+    "total_stats": 476,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO066",
+    "name_cn": "影狸",
+    "name_en": "Yingli",
+    "type": "Ghost / Poison",
+    "total_stats": 595,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO069",
+    "name_cn": "白发懒人",
+    "name_en": "Baifalanren",
+    "type": "Normal",
+    "total_stats": 409,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO070",
+    "name_cn": "动力猿",
+    "name_en": "Dongliyuan",
+    "type": "Normal / Fighting",
+    "total_stats": 547,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO071",
+    "name_cn": "瞌睡王",
+    "name_en": "Keshuiwang",
+    "type": "Normal / Fighting",
+    "total_stats": 700,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO072",
+    "name_cn": "灵狐",
+    "name_en": "Linghu",
+    "type": "Fire / Ice",
+    "total_stats": 373,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO073",
+    "name_cn": "九尾狐",
+    "name_en": "Jiuweihu",
+    "type": "Fire / Ice",
+    "total_stats": 498,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO074",
+    "name_cn": "尖嘴狐仙",
+    "name_en": "Jianzuihuxian",
+    "type": "Fire / Ice",
+    "total_stats": 636,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO078",
+    "name_cn": "治愈兔",
+    "name_en": "Zhiyutu",
+    "type": "Fire / Fairy",
+    "total_stats": 310,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO079",
+    "name_cn": "红丝绒",
+    "name_en": "Hongsirong",
+    "type": "Fire / Fairy",
+    "total_stats": 415,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO080",
+    "name_cn": "红绒十字",
+    "name_en": "Hongrongshizi",
+    "type": "Fire / Fairy",
+    "total_stats": 518,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO081",
+    "name_cn": "菊花梨",
+    "name_en": "Juhuali",
+    "type": "Fairy",
+    "total_stats": 599,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO082",
+    "name_cn": "可爱猿",
+    "name_en": "Keaiyuan",
+    "type": "Fire",
+    "total_stats": 393,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO083",
+    "name_cn": "炽热猿",
+    "name_en": "Chireyuan",
+    "type": "Fire",
+    "total_stats": 523,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO084",
+    "name_cn": "火焰猿",
+    "name_en": "Huoyanyuan",
+    "type": "Fire",
+    "total_stats": 689,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO085",
+    "name_cn": "火尾瓦特",
+    "name_en": "Huoweiwate",
+    "type": "Fire",
+    "total_stats": 324,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO086",
+    "name_cn": "火尾战士",
+    "name_en": "Huoweizhanshi",
+    "type": "Fire",
+    "total_stats": 432,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO087",
+    "name_cn": "烈火守护",
+    "name_en": "Liehuoshouhu",
+    "type": "Fire",
+    "total_stats": 540,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO088",
+    "name_cn": "呆小路",
+    "name_en": "Daixiaolu",
+    "type": "Grass / Fairy",
+    "total_stats": 357,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO089",
+    "name_cn": "舞动路路",
+    "name_en": "Wudonglulu",
+    "type": "Grass / Fairy",
+    "total_stats": 475,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO090",
+    "name_cn": "白发路路",
+    "name_en": "Baifalulu",
+    "type": "Grass / Fairy",
+    "total_stats": 595,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO091",
+    "name_cn": "绿耳松鼠",
+    "name_en": "L",
+    "type": "Normal",
+    "total_stats": 363,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO092",
+    "name_cn": "抱枕松鼠",
+    "name_en": "Baozhensongshu",
+    "type": "Normal",
+    "total_stats": 483,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO093",
+    "name_cn": "蹦床松鼠",
+    "name_en": "Bengchuangsongshu",
+    "type": "Normal",
+    "total_stats": 606,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO094",
+    "name_cn": "布是石",
+    "name_en": "Bushishi",
+    "type": "Ground",
+    "total_stats": 399,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO095",
+    "name_cn": "布是岩",
+    "name_en": "Bushiyan",
+    "type": "Ground",
+    "total_stats": 532,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO096",
+    "name_cn": "布克棱岩",
+    "name_en": "Bukelengyan",
+    "type": "Ground",
+    "total_stats": 699,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO097",
+    "name_cn": "甜田螺",
+    "name_en": "Tiantianluo",
+    "type": "Water / Fairy",
+    "total_stats": 373,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO098",
+    "name_cn": "壳乙螺",
+    "name_en": "Keyiluo",
+    "type": "Water / Fairy",
+    "total_stats": 498,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO099",
+    "name_cn": "卡洛儿",
+    "name_en": "Kaluoer",
+    "type": "Water / Fairy",
+    "total_stats": 623,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO100",
+    "name_cn": "风铃鲨",
+    "name_en": "Fenglingsha",
+    "type": "Water / Flying",
+    "total_stats": 373,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO101",
+    "name_cn": "蓝蝶鲨",
+    "name_en": "Landiesha",
+    "type": "Water / Flying",
+    "total_stats": 496,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO102",
+    "name_cn": "彩蝶鲨",
+    "name_en": "Caidiesha",
+    "type": "Water / Flying",
+    "total_stats": 621,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO103",
+    "name_cn": "果冻",
+    "name_en": "Guodong",
+    "type": "Water",
+    "total_stats": 323,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO104",
+    "name_cn": "抹茶布丁",
+    "name_en": "Mochabuding",
+    "type": "Water / Grass",
+    "total_stats": 633,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO105",
+    "name_cn": "熔岩布丁",
+    "name_en": "Rongyanbuding",
+    "type": "Water / Fire",
+    "total_stats": 630,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO106",
+    "name_cn": "椰浆布丁",
+    "name_en": "Yejiangbuding",
+    "type": "Water / Ice",
+    "total_stats": 630,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO107",
+    "name_cn": "大耳帽兜",
+    "name_en": "Daermaodou",
+    "type": "Ice / Fairy",
+    "total_stats": 407,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO108",
+    "name_cn": "帽兜娃娃",
+    "name_en": "Maodouwawa",
+    "type": "Ice / Fairy",
+    "total_stats": 542,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO109",
+    "name_cn": "雪影娃娃",
+    "name_en": "Xueyingwawa",
+    "type": "Ice / Fairy",
+    "total_stats": 679,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO110",
+    "name_cn": "脆筒甜甜",
+    "name_en": "Cuitongtiantian",
+    "type": "Ice",
+    "total_stats": 363,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO111",
+    "name_cn": "香草甜甜",
+    "name_en": "Xiangcaotiantian",
+    "type": "Ice",
+    "total_stats": 482,
+    "form_stage": "Ⅱ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO112",
+    "name_cn": "圣代甜甜",
+    "name_en": "Shengdaitiantian",
+    "type": "Ice",
+    "total_stats": 604,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO113",
+    "name_cn": "小狮鹫",
+    "name_en": "Xiaoshijiu",
+    "type": "Flying",
+    "total_stats": 381,
+    "form_stage": "Ⅰ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO114",
+    "name_cn": "神圣狮鹫",
+    "name_en": "Shenshengshijiu",
+    "type": "Flying",
+    "total_stats": 509,
+    "form_stage": "Ⅱ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO115",
+    "name_cn": "皇家狮鹫",
+    "name_en": "Huangjiashijiu",
+    "type": "Flying",
+    "total_stats": 635,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO116",
+    "name_cn": "毛毛",
+    "name_en": "Maomao",
+    "type": "Bug",
+    "total_stats": 230,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO117",
+    "name_cn": "爬爬",
+    "name_en": "Papa",
+    "type": "Bug",
+    "total_stats": 308,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO118",
+    "name_cn": "化蝶",
+    "name_en": "Huadie",
+    "type": "Bug / Fairy",
+    "total_stats": 385,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO119",
+    "name_cn": "多多",
+    "name_en": "Duoduo",
+    "type": "Poison / Ground",
+    "total_stats": 365,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO120",
+    "name_cn": "多啦多",
+    "name_en": "Duoladuo",
+    "type": "Poison / Ground",
+    "total_stats": 486,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO121",
+    "name_cn": "古啦多",
+    "name_en": "Guladuo",
+    "type": "Poison / Ground",
+    "total_stats": 610,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO122",
+    "name_cn": "小夜",
+    "name_en": "Xiaoye",
+    "type": "Dark",
+    "total_stats": 354,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO123",
+    "name_cn": "紫夜",
+    "name_en": "Ziye",
+    "type": "Dark",
+    "total_stats": 473,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO124",
+    "name_cn": "朔夜伊芙",
+    "name_en": "Shuoyeyifu",
+    "type": "Dark",
+    "total_stats": 591,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO125",
+    "name_cn": "伏地兽",
+    "name_en": "Fudishou",
+    "type": "Normal",
+    "total_stats": 357,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO126",
+    "name_cn": "贪食鼹",
+    "name_en": "Tanshiyan",
+    "type": "Normal",
+    "total_stats": 477,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO127",
+    "name_cn": "巨噬针鼹",
+    "name_en": "Jushizhenyan",
+    "type": "Normal",
+    "total_stats": 594,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO128",
+    "name_cn": "雪豆丁",
+    "name_en": "Xuedouding",
+    "type": "Ice",
+    "total_stats": 396,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO129",
+    "name_cn": "雪蛮人",
+    "name_en": "Xuemanren",
+    "type": "Ice",
+    "total_stats": 528,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO130",
+    "name_cn": "雪巨人",
+    "name_en": "Xuejuren",
+    "type": "Ice",
+    "total_stats": 693,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO131",
+    "name_cn": "石肤蜥",
+    "name_en": "Shifuxi",
+    "type": "Ground",
+    "total_stats": 361,
+    "form_stage": "Ⅰ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO132",
+    "name_cn": "石刺蜥",
+    "name_en": "Shicixi",
+    "type": "Ground",
+    "total_stats": 481,
+    "form_stage": "Ⅱ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO132",
+    "name_cn": "小电企鹅",
+    "name_en": "Xiaodianqie",
+    "type": "冰 / 电",
+    "total_stats": 467,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO133",
+    "name_cn": "石冠王蜥",
+    "name_en": "Shiguanwangxi",
+    "type": "Ground",
+    "total_stats": 602,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO133",
+    "name_cn": "电企鹅",
+    "name_en": "Dianqie",
+    "type": "冰 / 电",
+    "total_stats": 583,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO134",
+    "name_cn": "电咩咩",
+    "name_en": "Dianmiemie",
+    "type": "Electric",
+    "total_stats": 367,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO135",
+    "name_cn": "粉咩咩",
+    "name_en": "Fenmiemie",
+    "type": "Electric",
+    "total_stats": 489,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO136",
+    "name_cn": "电球咩咩",
+    "name_en": "Dianqiumiemie",
+    "type": "Electric",
+    "total_stats": 614,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO137",
+    "name_cn": "小星光",
+    "name_en": "Xiaoxingguang",
+    "type": "Electric",
+    "total_stats": 512,
+    "form_stage": "Ⅰ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO138",
+    "name_cn": "星光狮",
+    "name_en": "Xingguangshi",
+    "type": "Electric",
+    "total_stats": 641,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO139",
+    "name_cn": "仪使者",
+    "name_en": "Yishizhe",
+    "type": "Ground / Psychic",
+    "total_stats": 355,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO140",
+    "name_cn": "仪式之星",
+    "name_en": "Yishizhixing",
+    "type": "Ground / Psychic",
+    "total_stats": 476,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO141",
+    "name_cn": "仪式巨像",
+    "name_en": "Yishijuxiang",
+    "type": "Ground / Psychic",
+    "total_stats": 595,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO142",
+    "name_cn": "小灵菇",
+    "name_en": "Xiaolinggu",
+    "type": "Ghost",
+    "total_stats": 358,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO143",
+    "name_cn": "幻灵菇",
+    "name_en": "Huanlinggu",
+    "type": "Ghost",
+    "total_stats": 478,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO144",
+    "name_cn": "幻影灵菇",
+    "name_en": "Huanyinglinggu",
+    "type": "Ghost",
+    "total_stats": 562,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO145",
+    "name_cn": "咔咔羽毛",
+    "name_en": "Kakayumao",
+    "type": "Flying / Normal",
+    "total_stats": 349,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO146",
+    "name_cn": "咔咔雀",
+    "name_en": "Kakaque",
+    "type": "Flying / Normal",
+    "total_stats": 465,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO147",
+    "name_cn": "咔咔鸟",
+    "name_en": "Kakaniao",
+    "type": "Flying / Normal",
+    "total_stats": 581,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO148",
+    "name_cn": "机械方方",
+    "name_en": "Jixiefangfang",
+    "type": "Steel",
+    "total_stats": 337,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO149",
+    "name_cn": "多彩方方",
+    "name_en": "Duocaifangfang",
+    "type": "Steel",
+    "total_stats": 449,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO150",
+    "name_cn": "立方人",
+    "name_en": "Lifangren",
+    "type": "Steel",
+    "total_stats": 561,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO151",
+    "name_cn": "小帕尔",
+    "name_en": "Xiaopaer",
+    "type": "Dark",
+    "total_stats": 369,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO152",
+    "name_cn": "帕尔萨斯",
+    "name_en": "Paersasi",
+    "type": "Dark",
+    "total_stats": 493,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO153",
+    "name_cn": "龙息帕尔",
+    "name_en": "Longxipaer",
+    "type": "Dark",
+    "total_stats": 617,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO154",
+    "name_cn": "春团",
+    "name_en": "Chuntuan",
+    "type": "Grass",
+    "total_stats": 365,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO155",
+    "name_cn": "春兔",
+    "name_en": "Chuntu",
+    "type": "Grass",
+    "total_stats": 487,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO156",
+    "name_cn": "春花兔",
+    "name_en": "Chunhuatu",
+    "type": "Grass",
+    "total_stats": 610,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO157",
+    "name_cn": "石石",
+    "name_en": "Shishi",
+    "type": "Ground",
+    "total_stats": 501,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO158",
+    "name_cn": "巨灵石",
+    "name_en": "Julingshi",
+    "type": "Ground",
+    "total_stats": 585,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO159",
+    "name_cn": "粉粉星",
+    "name_en": "Fenfenxing",
+    "type": "Electric / Psychic",
+    "total_stats": 472,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO160",
+    "name_cn": "小皮球",
+    "name_en": "Xiaopiqiu",
+    "type": "Electric / Psychic",
+    "total_stats": 589,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO161",
+    "name_cn": "贝瑟",
+    "name_en": "Beise",
+    "type": "Steel / Fire",
+    "total_stats": 324,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO162",
+    "name_cn": "贝加尔",
+    "name_en": "Beijiaer",
+    "type": "Steel / Fire",
+    "total_stats": 511,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO163",
+    "name_cn": "贝古斯",
+    "name_en": "Beigusi",
+    "type": "Steel / Fire",
+    "total_stats": 638,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO164",
+    "name_cn": "多西",
+    "name_en": "Duoxi",
+    "type": "Steel / Ground",
+    "total_stats": 328,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO165",
+    "name_cn": "库多西",
+    "name_en": "Kuduoxi",
+    "type": "Steel / Ground",
+    "total_stats": 436,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO166",
+    "name_cn": "波多西",
+    "name_en": "Boduoxi",
+    "type": "Steel / Ground",
+    "total_stats": 545,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO167",
+    "name_cn": "小翼龙",
+    "name_en": "Xiaoyilong",
+    "type": "Dragon / Flying",
+    "total_stats": 518,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO168",
+    "name_cn": "翼龙",
+    "name_en": "Yilong",
+    "type": "Dragon / Flying",
+    "total_stats": 584,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO169",
+    "name_cn": "伊雷龙",
+    "name_en": "Yileilong",
+    "type": "Dragon",
+    "total_stats": 522,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO170",
+    "name_cn": "伊兰亚龙",
+    "name_en": "Yilanyalong",
+    "type": "Dragon",
+    "total_stats": 653,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO177",
+    "name_cn": "哭哭菇",
+    "name_en": "Kukugu",
+    "type": "Psychic",
+    "total_stats": 339,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO178",
+    "name_cn": "怖须菇",
+    "name_en": "Buxugu",
+    "type": "Psychic",
+    "total_stats": 452,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO179",
+    "name_cn": "怖哭菇",
+    "name_en": "Bukugu",
+    "type": "Psychic",
+    "total_stats": 566,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO180",
+    "name_cn": "绒绒",
+    "name_en": "Rongrong",
+    "type": "Light / Bug",
+    "total_stats": 360,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO181",
+    "name_cn": "小绒茧",
+    "name_en": "Xiaorongjian",
+    "type": "Light / Bug",
+    "total_stats": 481,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO182",
+    "name_cn": "绒仙子",
+    "name_en": "Rongxianzi",
+    "type": "Light / Bug",
+    "total_stats": 600,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO183",
+    "name_cn": "布鲁斯",
+    "name_en": "Bulusi",
+    "type": "Ice",
+    "total_stats": 336,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO184",
+    "name_cn": "雪顶布鲁斯",
+    "name_en": "Xuedingbulusi",
+    "type": "Ice",
+    "total_stats": 448,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO185",
+    "name_cn": "冰钻布鲁斯",
+    "name_en": "Bingzuanbulusi",
+    "type": "Ice",
+    "total_stats": 561,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO186",
+    "name_cn": "呼呼猪",
+    "name_en": "Huhuzhu",
+    "type": "Ice / Ground",
+    "total_stats": 469,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO187",
+    "name_cn": "獠牙猪",
+    "name_en": "Liaoyazhu",
+    "type": "Ice / Ground",
+    "total_stats": 587,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO190",
+    "name_cn": "绿翼鸟",
+    "name_en": "L",
+    "type": "Fairy / Flying",
+    "total_stats": 391,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO191",
+    "name_cn": "魔翼鸟",
+    "name_en": "Moyiniao",
+    "type": "Fairy / Flying",
+    "total_stats": 521,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO192",
+    "name_cn": "魔眷鸟",
+    "name_en": "Mojuanniao",
+    "type": "Fairy / Flying",
+    "total_stats": 651,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO193",
+    "name_cn": "犀角鸟",
+    "name_en": "Xijiaoniao",
+    "type": "Light",
+    "total_stats": 358,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO193",
+    "name_cn": "奔波鼠",
+    "name_en": "Benboshu",
+    "type": "地",
+    "total_stats": 451,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO194",
+    "name_cn": "光纤兽",
+    "name_en": "Guangxianshou",
+    "type": "Light",
+    "total_stats": 477,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO195",
+    "name_cn": "疾光千兽",
+    "name_en": "Jiguangqianshou",
+    "type": "Light",
+    "total_stats": 597,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO196",
+    "name_cn": "矿晶虫",
+    "name_en": "Kuangjingchong",
+    "type": "Light / Ground",
+    "total_stats": 492,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO197",
+    "name_cn": "晶石蜗",
+    "name_en": "Jingshiwo",
+    "type": "Light / Ground",
+    "total_stats": 646,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO198",
+    "name_cn": "小鼠獭",
+    "name_en": "Xiaoshuta",
+    "type": "Normal / Water",
+    "total_stats": 357,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO199",
+    "name_cn": "燕尾獭",
+    "name_en": "Yanweita",
+    "type": "Normal / Water",
+    "total_stats": 477,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO200",
+    "name_cn": "卷胡巨獭",
+    "name_en": "Juanhujuta",
+    "type": "Normal / Water",
+    "total_stats": 595,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO201",
+    "name_cn": "粉星仔",
+    "name_en": "Fenxingzai",
+    "type": "Psychic",
+    "total_stats": 481,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO203",
+    "name_cn": "旋叶虫",
+    "name_en": "Xuanyechong",
+    "type": "Normal / Bug",
+    "total_stats": 351,
+    "form_stage": "Ⅰ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO204",
+    "name_cn": "蓬叶虫",
+    "name_en": "Pengyechong",
+    "type": "Normal / Bug",
+    "total_stats": 468,
+    "form_stage": "Ⅱ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO205",
+    "name_cn": "风滚暮虫",
+    "name_en": "Fenggunmuchong",
+    "type": "Normal / Bug",
+    "total_stats": 585,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO206",
+    "name_cn": "海盔虫",
+    "name_en": "Haikuichong",
+    "type": "Water / Poison",
+    "total_stats": 346,
+    "form_stage": "Ⅰ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO209",
+    "name_cn": "双灯鱼",
+    "name_en": "Shuangdengyu",
+    "type": "Water / Electric",
+    "total_stats": 466,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO210",
+    "name_cn": "利灯鱼",
+    "name_en": "Lidengyu",
+    "type": "Water / Electric",
+    "total_stats": 583,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO211",
+    "name_cn": "雪娃娃",
+    "name_en": "Xuewawa",
+    "type": "Ice",
+    "total_stats": 359,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO212",
+    "name_cn": "冰封怨灵",
+    "name_en": "Bingfengyuanling",
+    "type": "Ice",
+    "total_stats": 480,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO213",
+    "name_cn": "雪灵",
+    "name_en": "Xueling",
+    "type": "Ice",
+    "total_stats": 598,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO214",
+    "name_cn": "乖乖鹄",
+    "name_en": "Guaiguaihu",
+    "type": "Flying / Water",
+    "total_stats": 298,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO214",
+    "name_cn": "矮脚爬爬",
+    "name_en": "Aijiaopapa",
+    "type": "虫",
+    "total_stats": 532,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO215",
+    "name_cn": "蓝珠天鹅",
+    "name_en": "Lanzhutiane",
+    "type": "Flying / Water",
+    "total_stats": 396,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO215",
+    "name_cn": "恶魔红钻",
+    "name_en": "Emohongzuan",
+    "type": "虫 / 恶",
+    "total_stats": 666,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO217",
+    "name_cn": "电动长颈鹿",
+    "name_en": "Diandongchangjinglu",
+    "type": "Electric",
+    "total_stats": 347,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO218",
+    "name_cn": "奔乐鹿",
+    "name_en": "Benlelu",
+    "type": "Electric",
+    "total_stats": 463,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO219",
+    "name_cn": "爵士鹿",
+    "name_en": "Jueshilu",
+    "type": "Electric",
+    "total_stats": 579,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO220",
+    "name_cn": "嘟嘟煲",
+    "name_en": "Dudubao",
+    "type": "Poison",
+    "total_stats": 455,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO221",
+    "name_cn": "嘟嘟锅",
+    "name_en": "Duduguo",
+    "type": "Poison",
+    "total_stats": 573,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO222",
+    "name_cn": "月牙雪熊",
+    "name_en": "Yueyaxuexiong",
+    "type": "Ice / Psychic",
+    "total_stats": 583,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO223",
+    "name_cn": "柴渣虫",
+    "name_en": "Chaizhachong",
+    "type": "Fire / Grass",
+    "total_stats": 477,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO224",
+    "name_cn": "燃薪虫",
+    "name_en": "Ranxinchong",
+    "type": "Fire / Grass",
+    "total_stats": 597,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO230",
+    "name_cn": "厉毒小萝",
+    "name_en": "Liduxiaoluo",
+    "type": "Poison / Dark",
+    "total_stats": 490,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO231",
+    "name_cn": "厉毒修萝",
+    "name_en": "Liduxiuluo",
+    "type": "Poison / Dark",
+    "total_stats": 613,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO232",
+    "name_cn": "小黑猫",
+    "name_en": "Xiaoheimao",
+    "type": "Normal",
+    "total_stats": 486,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO233",
+    "name_cn": "黑猫巫师",
+    "name_en": "Heimaowushi",
+    "type": "Normal",
+    "total_stats": 486,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO234",
+    "name_cn": "拉特",
+    "name_en": "Late",
+    "type": "Electric",
+    "total_stats": 466,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO235",
+    "name_cn": "酷拉",
+    "name_en": "Kula",
+    "type": "Electric",
+    "total_stats": 0,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO236",
+    "name_cn": "毛头小蛛",
+    "name_en": "Maotouxiaozhu",
+    "type": "Bug / Ground",
+    "total_stats": 438,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO237",
+    "name_cn": "捕尘长绒",
+    "name_en": "Buchenchangrong",
+    "type": "Bug / Ground",
+    "total_stats": 548,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO238",
+    "name_cn": "食尘短绒",
+    "name_en": "Shichenduanrong",
+    "type": "Bug / Ground",
+    "total_stats": 580,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO239",
+    "name_cn": "螺旋帕帕",
+    "name_en": "Luoxuanpapa",
+    "type": "Steel / Flying",
+    "total_stats": 378,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO240",
+    "name_cn": "帕帕斯卡",
+    "name_en": "Papasika",
+    "type": "Steel / Flying",
+    "total_stats": 473,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO270",
+    "name_cn": "优优",
+    "name_en": "Youyou",
+    "type": "地 / 光",
+    "total_stats": 485,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO271",
+    "name_cn": "绒光优优",
+    "name_en": "Rongguangyouyou",
+    "type": "地 / 光",
+    "total_stats": 605,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO843",
+    "name_cn": "雪绒鸟",
+    "name_en": "Xuerongniao",
+    "type": "Flying",
+    "total_stats": 335,
+    "form_stage": "Ⅰ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO845",
+    "name_cn": "刺盔虫",
+    "name_en": "Cikuichong",
+    "type": "Water / Poison",
+    "total_stats": 428,
+    "form_stage": "Ⅱ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO846",
+    "name_cn": "千棘盔",
+    "name_en": "Qianjikui",
+    "type": "Water / Poison",
+    "total_stats": 428,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO847",
+    "name_cn": "兽花蕾",
+    "name_en": "Shouhualei",
+    "type": "Light / Grass",
+    "total_stats": 482,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO850",
+    "name_cn": "翠顶夫人",
+    "name_en": "Cuidingfuren",
+    "type": "Flying / Water",
+    "total_stats": 496,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO851",
+    "name_cn": "黑羽夫人",
+    "name_en": "Heiyufuren",
+    "type": "Flying / Water",
+    "total_stats": 492,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO855",
+    "name_cn": "松仔",
+    "name_en": "Songzai",
+    "type": "Grass / Fighting",
+    "total_stats": 341,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO856",
+    "name_cn": "松叶羊",
+    "name_en": "Songyeyang",
+    "type": "Grass / Fighting",
+    "total_stats": 455,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO857",
+    "name_cn": "针叶巡林",
+    "name_en": "Zhenyexunlin",
+    "type": "Grass / Fighting",
+    "total_stats": 568,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO858",
+    "name_cn": "小勇狮",
+    "name_en": "Xiaoyongshi",
+    "type": "Fire / Fighting",
+    "total_stats": 336,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO859",
+    "name_cn": "炽焰狮",
+    "name_en": "Chiyanshi",
+    "type": "Fire / Fighting",
+    "total_stats": 447,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO860",
+    "name_cn": "炽心勇狮",
+    "name_en": "Chixinyongshi",
+    "type": "Fire / Fighting",
+    "total_stats": 560,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO861",
+    "name_cn": "水滴蛇",
+    "name_en": "Shuidishe",
+    "type": "Water / Fighting",
+    "total_stats": 365,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO862",
+    "name_cn": "水蛇锁",
+    "name_en": "Shuishesuo",
+    "type": "Water / Fighting",
+    "total_stats": 487,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO863",
+    "name_cn": "游蛇魔使",
+    "name_en": "Youshemoshi",
+    "type": "Water / Fighting",
+    "total_stats": 609,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO864",
+    "name_cn": "刺轮砣",
+    "name_en": "Ciluntuo",
+    "type": "Poison / Fairy",
+    "total_stats": 476,
+    "form_stage": "Ⅰ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO865",
+    "name_cn": "月亮砣",
+    "name_en": "Yueliangtuo",
+    "type": "Poison / Fairy",
+    "total_stats": 594,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO866",
+    "name_cn": "豆丁鱼",
+    "name_en": "Doudingyu",
+    "type": "Water / Dragon",
+    "total_stats": 345,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO867",
+    "name_cn": "快鳍鱼",
+    "name_en": "Kuaiqiyu",
+    "type": "Water / Dragon",
+    "total_stats": 497,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO868",
+    "name_cn": "龙鱼",
+    "name_en": "Longyu",
+    "type": "Water / Dragon",
+    "total_stats": 619,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO869",
+    "name_cn": "胆小鳗鱼",
+    "name_en": "Danxiaomanyu",
+    "type": "Water / Electric",
+    "total_stats": 494,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO870",
+    "name_cn": "闪电鳗鱼",
+    "name_en": "Shandianmanyu",
+    "type": "Water",
+    "total_stats": 0,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO871",
+    "name_cn": "翡翠水母",
+    "name_en": "Feicuishuimu",
+    "type": "Water / Poison",
+    "total_stats": 501,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO872",
+    "name_cn": "琉璃水母",
+    "name_en": "Liulishuimu",
+    "type": "Water / Poison",
+    "total_stats": 624,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO873",
+    "name_cn": "里拉鳐",
+    "name_en": "Lilayao",
+    "type": "Water",
+    "total_stats": 490,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO874",
+    "name_cn": "海豹战士",
+    "name_en": "Haibaozhanshi",
+    "type": "Fighting / Water",
+    "total_stats": 440,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO875",
+    "name_cn": "海豹船长",
+    "name_en": "Haibaochuanchang",
+    "type": "Fighting / Water",
+    "total_stats": 550,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO876",
+    "name_cn": "小鹬",
+    "name_en": "Xiaoyu",
+    "type": "Flying",
+    "total_stats": 301,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO877",
+    "name_cn": "鄙目鹬",
+    "name_en": "Bimuyu",
+    "type": "Flying",
+    "total_stats": 400,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO878",
+    "name_cn": "高脚鹬",
+    "name_en": "Gaojiaoyu",
+    "type": "Flying",
+    "total_stats": 501,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO882",
+    "name_cn": "海枝枝",
+    "name_en": "Haizhizhi",
+    "type": "Water / Ghost",
+    "total_stats": 522,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO883",
+    "name_cn": "菇菇丁",
+    "name_en": "Guguding",
+    "type": "Ground / Grass",
+    "total_stats": 356,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO884",
+    "name_cn": "多菇丁",
+    "name_en": "Duoguding",
+    "type": "Ground",
+    "total_stats": 0,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO885",
+    "name_cn": "九幽菇",
+    "name_en": "Jiuyougu",
+    "type": "Ground",
+    "total_stats": 0,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO886",
+    "name_cn": "缇塔",
+    "name_en": "Tita",
+    "type": "Steel",
+    "total_stats": 470,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO887",
+    "name_cn": "声波缇塔",
+    "name_en": "Shengbotita",
+    "type": "Steel",
+    "total_stats": 589,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO890",
+    "name_cn": "逗逗",
+    "name_en": "Doudou",
+    "type": "Fairy",
+    "total_stats": 353,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO891",
+    "name_cn": "气球猫",
+    "name_en": "Qiqiumao",
+    "type": "Fairy",
+    "total_stats": 471,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO892",
+    "name_cn": "梦想三三",
+    "name_en": "Mengxiangsansan",
+    "type": "Fairy",
+    "total_stats": 589,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO893",
+    "name_cn": "波波螺",
+    "name_en": "Boboluo",
+    "type": "Ground / Water",
+    "total_stats": 288,
+    "form_stage": "Ⅰ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO894",
+    "name_cn": "消波螺",
+    "name_en": "Xiaoboluo",
+    "type": "Ground / Water",
+    "total_stats": 384,
+    "form_stage": "Ⅱ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO895",
+    "name_cn": "嗜波螺",
+    "name_en": "Shiboluo",
+    "type": "Ground / Water",
+    "total_stats": 481,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO896",
+    "name_cn": "棋棋",
+    "name_en": "Qiqi",
+    "type": "Fighting / Ground",
+    "total_stats": 440,
+    "form_stage": "Ⅰ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO897",
+    "name_cn": "棋骑士",
+    "name_en": "Qiqishi",
+    "type": "Fighting / Ground",
+    "total_stats": 550,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO898",
+    "name_cn": "棋齐垒",
+    "name_en": "Qiqilei",
+    "type": "Fighting / Ground",
+    "total_stats": 583,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO899",
+    "name_cn": "棋祈督",
+    "name_en": "Qiqidu",
+    "type": "Fighting / Ground",
+    "total_stats": 540,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO900",
+    "name_cn": "棋绮后",
+    "name_en": "Qiqihou",
+    "type": "Fighting / Ground",
+    "total_stats": 510,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO901",
+    "name_cn": "圣剑侍从",
+    "name_en": "Shengjianshicong",
+    "type": "Steel",
+    "total_stats": 584,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO902",
+    "name_cn": "圣剑-X",
+    "name_en": "Shengjian",
+    "type": "Steel",
+    "total_stats": 729,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO903",
+    "name_cn": "草头鸭",
+    "name_en": "Caotouya",
+    "type": "Grass",
+    "total_stats": 458,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO904",
+    "name_cn": "卷毛鸭",
+    "name_en": "Juanmaoya",
+    "type": "Grass / Fighting",
+    "total_stats": 573,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO907",
+    "name_cn": "噼啪鸟",
+    "name_en": "Pipaniao",
+    "type": "Electric / Flying",
+    "total_stats": 649,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO908",
+    "name_cn": "花怨鳗",
+    "name_en": "Huayuanman",
+    "type": "Ground / Grass",
+    "total_stats": 617,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO909",
+    "name_cn": "鳗尾兽",
+    "name_en": "Manweishou",
+    "type": "Ground",
+    "total_stats": 0,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO910",
+    "name_cn": "空空颅",
+    "name_en": "Kongkonglu",
+    "type": "Ghost",
+    "total_stats": 316,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO911",
+    "name_cn": "夜宿颅",
+    "name_en": "Yesulu",
+    "type": "Ghost",
+    "total_stats": 422,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO912",
+    "name_cn": "夜枭",
+    "name_en": "Yexiao",
+    "type": "Ghost",
+    "total_stats": 529,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO913",
+    "name_cn": "乌达",
+    "name_en": "Wuda",
+    "type": "Dark / Fire",
+    "total_stats": 366,
+    "form_stage": "Ⅰ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO914",
+    "name_cn": "迷你乌",
+    "name_en": "Miniwu",
+    "type": "Dark / Fire",
+    "total_stats": 488,
+    "form_stage": "Ⅱ阶",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO915",
+    "name_cn": "乌拉塔",
+    "name_en": "Wulata",
+    "type": "Dark / Fire",
+    "total_stats": 609,
+    "form_stage": "最终形态",
+    "form_type": "地区形态",
+    "shiny": false
+  },
+  {
+    "number": "NO916",
+    "name_cn": "可立鸡",
+    "name_en": "Keliji",
+    "type": "Fire",
+    "total_stats": 363,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO917",
+    "name_cn": "晕晕鸡",
+    "name_en": "Yunyunji",
+    "type": "Fire",
+    "total_stats": 500,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO918",
+    "name_cn": "绅士鸡",
+    "name_en": "Shenshiji",
+    "type": "Fire",
+    "total_stats": 624,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO919",
+    "name_cn": "武者鸡",
+    "name_en": "Wuzheji",
+    "type": "Fire",
+    "total_stats": 609,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO920",
+    "name_cn": "小箱怪",
+    "name_en": "Xiaoxiangguai",
+    "type": "Steel / Psychic",
+    "total_stats": 584,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO921",
+    "name_cn": "迷迷箱怪",
+    "name_en": "Mimixiangguai",
+    "type": "Steel / Psychic",
+    "total_stats": 731,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO922",
+    "name_cn": "格兰种子",
+    "name_en": "Gelanzhongzi",
+    "type": "Grass",
+    "total_stats": 348,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO923",
+    "name_cn": "格兰花",
+    "name_en": "Gelanhua",
+    "type": "Grass",
+    "total_stats": 0,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO924",
+    "name_cn": "格兰球",
+    "name_en": "Gelanqiu",
+    "type": "Grass",
+    "total_stats": 0,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO925",
+    "name_cn": "裘洛",
+    "name_en": "Qiuluo",
+    "type": "Poison",
+    "total_stats": 367,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO926",
+    "name_cn": "裘力",
+    "name_en": "Qiuli",
+    "type": "Poison",
+    "total_stats": 488,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO927",
+    "name_cn": "裘卡",
+    "name_en": "Qiuka",
+    "type": "Poison",
+    "total_stats": 612,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO930",
+    "name_cn": "吸泥鸥",
+    "name_en": "Xiniou",
+    "type": "Ground / Flying",
+    "total_stats": 443,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO931",
+    "name_cn": "泥吼牙",
+    "name_en": "Nihouya",
+    "type": "Ground / Flying",
+    "total_stats": 554,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO935",
+    "name_cn": "大头骨龙",
+    "name_en": "Datougulong",
+    "type": "Dragon / Ghost",
+    "total_stats": 469,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO936",
+    "name_cn": "寂灭骨龙",
+    "name_en": "Jimiegulong",
+    "type": "Dragon / Ghost",
+    "total_stats": 587,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO937",
+    "name_cn": "粉耳星兔",
+    "name_en": "Fenerxingtu",
+    "type": "Psychic",
+    "total_stats": 601,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO939",
+    "name_cn": "星尘虫",
+    "name_en": "Xingchenchong",
+    "type": "Bug",
+    "total_stats": 355,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO940",
+    "name_cn": "落星虫",
+    "name_en": "Luoxingchong",
+    "type": "Bug",
+    "total_stats": 473,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO941",
+    "name_cn": "陨星虫",
+    "name_en": "Yunxingchong",
+    "type": "Bug",
+    "total_stats": 592,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO942",
+    "name_cn": "画精灵",
+    "name_en": "Huajingling",
+    "type": "Normal",
+    "total_stats": 384,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO943",
+    "name_cn": "画像守护",
+    "name_en": "Huaxiangshouhu",
+    "type": "Normal",
+    "total_stats": 513,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO944",
+    "name_cn": "画间法师手",
+    "name_en": "Huajianfashishou",
+    "type": "Normal",
+    "total_stats": 600,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO945",
+    "name_cn": "画间沉铁兽",
+    "name_en": "Huajianchentieshou",
+    "type": "Normal",
+    "total_stats": 625,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO946",
+    "name_cn": "书魔虫",
+    "name_en": "Shumochong",
+    "type": "Normal",
+    "total_stats": 358,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO947",
+    "name_cn": "书卷守护",
+    "name_en": "Shujuanshouhu",
+    "type": "Normal",
+    "total_stats": 480,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO948",
+    "name_cn": "古卷执政官",
+    "name_en": "Gujuanzhizhengguan",
+    "type": "Normal / Psychic",
+    "total_stats": 600,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO949",
+    "name_cn": "古卷匣魔像",
+    "name_en": "Gujuanxiamoxiang",
+    "type": "Normal / Fighting",
+    "total_stats": 552,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO951",
+    "name_cn": "里奥",
+    "name_en": "Liao",
+    "type": "Flying",
+    "total_stats": 319,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO952",
+    "name_cn": "灵羽勇士",
+    "name_en": "Lingyuyongshi",
+    "type": "Flying",
+    "total_stats": 425,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO953",
+    "name_cn": "圣羽翼王",
+    "name_en": "Shengyuyiwang",
+    "type": "Flying",
+    "total_stats": 531,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO963",
+    "name_cn": "幽星光",
+    "name_en": "Youxingguang",
+    "type": "Psychic / Flying",
+    "total_stats": 317,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO964",
+    "name_cn": "曜星光",
+    "name_en": "Yaoxingguang",
+    "type": "Psychic / Flying",
+    "total_stats": 422,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO965",
+    "name_cn": "暮星辰",
+    "name_en": "Muxingchen",
+    "type": "Psychic / Flying",
+    "total_stats": 528,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO973",
+    "name_cn": "落陨星兔",
+    "name_en": "Luoyunxingtu",
+    "type": "Psychic / Ghost",
+    "total_stats": 611,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO981",
+    "name_cn": "闪电环",
+    "name_en": "Shandianhuan",
+    "type": "Electric",
+    "total_stats": 326,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO982",
+    "name_cn": "刺电环",
+    "name_en": "Cidianhuan",
+    "type": "Electric",
+    "total_stats": 434,
+    "form_stage": "Ⅱ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO983",
+    "name_cn": "荆棘电环",
+    "name_en": "Jingjidianhuan",
+    "type": "Electric",
+    "total_stats": 544,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO984",
+    "name_cn": "嗜光嗡嗡",
+    "name_en": "Shiguangwengweng",
+    "type": "Dark / Light",
+    "total_stats": 485,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO985",
+    "name_cn": "窃光蚊",
+    "name_en": "Qieguangwen",
+    "type": "Dark",
+    "total_stats": 0,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO986",
+    "name_cn": "公平鸽",
+    "name_en": "Gongpingge",
+    "type": "Normal",
+    "total_stats": 486,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO987",
+    "name_cn": "斑斑",
+    "name_en": "Banban",
+    "type": "Flying",
+    "total_stats": 449,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO988",
+    "name_cn": "斑枭",
+    "name_en": "Banxiao",
+    "type": "Flying",
+    "total_stats": 0,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO989",
+    "name_cn": "号儿鱼",
+    "name_en": "Haoeryu",
+    "type": "Water",
+    "total_stats": 377,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO990",
+    "name_cn": "圆号鱼",
+    "name_en": "Yuanhaoyu",
+    "type": "Water",
+    "total_stats": 0,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO991",
+    "name_cn": "深蓝鲸",
+    "name_en": "Shenlanjing",
+    "type": "Water",
+    "total_stats": 576,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO997",
+    "name_cn": "流浪鼠",
+    "name_en": "Liulangshu",
+    "type": "Ground",
+    "total_stats": 563,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO998",
+    "name_cn": "墨鱿士",
+    "name_en": "Moyoushi",
+    "type": "Ghost",
+    "total_stats": 461,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO999",
+    "name_cn": "混乱鱿彩",
+    "name_en": "Hunluanyoucai",
+    "type": "Ghost / Dark",
+    "total_stats": 576,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1000",
+    "name_cn": "秩序鱿墨",
+    "name_en": "Zhixuyoumo",
+    "type": "Ghost / Fairy",
+    "total_stats": 604,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1001",
+    "name_cn": "布瓜蝌",
+    "name_en": "Buguake",
+    "type": "Psychic",
+    "total_stats": 442,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1002",
+    "name_cn": "上岸蛙",
+    "name_en": "Shanganwa",
+    "type": "Psychic",
+    "total_stats": 554,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1003",
+    "name_cn": "火红尾",
+    "name_en": "Huohongwei",
+    "type": "Fire",
+    "total_stats": 511,
+    "form_stage": "Ⅰ阶",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO1004",
+    "name_cn": "雅丹鬃",
+    "name_en": "Yadanzong",
+    "type": "Fire",
+    "total_stats": 639,
+    "form_stage": "最终形态",
+    "form_type": "原始形态",
+    "shiny": true
+  },
+  {
+    "number": "NO1005",
+    "name_cn": "叶冕魔力猫",
+    "name_en": "Yemianmolimao",
+    "type": "Grass",
+    "total_stats": 649,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1006",
+    "name_cn": "烈火战神",
+    "name_en": "Liehuozhanshen",
+    "type": "Fire",
+    "total_stats": 672,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1007",
+    "name_cn": "圣水守护",
+    "name_en": "Shengshuishouhu",
+    "type": "Water",
+    "total_stats": 667,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1008",
+    "name_cn": "鸭吉吉国王",
+    "name_en": "Yajijiguowang",
+    "type": "Normal",
+    "total_stats": 569,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1009",
+    "name_cn": "霜翼领主",
+    "name_en": "Shuangyilingzhu",
+    "type": "Flying",
+    "total_stats": 592,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1010",
+    "name_cn": "迷嶂布莱克",
+    "name_en": "Mizhangbulaike",
+    "type": "Ground",
+    "total_stats": 704,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1011",
+    "name_cn": "幻影荆棘",
+    "name_en": "Huanyingjingji",
+    "type": "Ghost / Grass",
+    "total_stats": 603,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1012",
+    "name_cn": "钻石蜗",
+    "name_en": "Zuanshiwo",
+    "type": "Light / Ground",
+    "total_stats": 570,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1013",
+    "name_cn": "奇丽果",
+    "name_en": "Qiliguo",
+    "type": "Grass",
+    "total_stats": 686,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": true
+  },
+  {
+    "number": "NO1014",
+    "name_cn": "风暴战犬",
+    "name_en": "Fengbaozhanquan",
+    "type": "Fire",
+    "total_stats": 562,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1015",
+    "name_cn": "蹦蹦果",
+    "name_en": "Bengbengguo",
+    "type": "Grass / Poison",
+    "total_stats": 540,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1016",
+    "name_cn": "千棘海针",
+    "name_en": "Qianjihaizhen",
+    "type": "Water / Poison",
+    "total_stats": 562,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1017",
+    "name_cn": "女王蜂",
+    "name_en": "Nwangfeng",
+    "type": "Bug / Flying",
+    "total_stats": 364,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1018",
+    "name_cn": "神谕鲨",
+    "name_en": "Shenyusha",
+    "type": "Water / Flying",
+    "total_stats": 579,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1019",
+    "name_cn": "祭礼巨像",
+    "name_en": "Jilijuxiang",
+    "type": "Ground / Psychic",
+    "total_stats": 641,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1020",
+    "name_cn": "彩虹独角兽",
+    "name_en": "Caihongdujiaoshou",
+    "type": "Light",
+    "total_stats": 643,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1021",
+    "name_cn": "黑猫密探",
+    "name_en": "Heimaomitan",
+    "type": "Normal",
+    "total_stats": 701,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1022",
+    "name_cn": "恶魔狼王",
+    "name_en": "Emolangwang",
+    "type": "Dark",
+    "total_stats": 560,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": true
+  },
+  {
+    "number": "NO1023",
+    "name_cn": "雪影冰灵",
+    "name_en": "Xueyingbingling",
+    "type": "Ice / Fairy",
+    "total_stats": 650,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": true
+  },
+  {
+    "number": "NO1024",
+    "name_cn": "棋契陛下",
+    "name_en": "Qiqibixia",
+    "type": "Fighting / Ground",
+    "total_stats": 761,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1025",
+    "name_cn": "奇梦咪",
+    "name_en": "Qimengmi",
+    "type": "Fairy",
+    "total_stats": 684,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1026",
+    "name_cn": "伊兰龙",
+    "name_en": "Yilanlong",
+    "type": "Dragon",
+    "total_stats": 651,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1027",
+    "name_cn": "波普鹿",
+    "name_en": "Bopulu",
+    "type": "Electric",
+    "total_stats": 532,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  },
+  {
+    "number": "NO1028",
+    "name_cn": "圣剑骑士",
+    "name_en": "Shengjianqishi",
+    "type": "Steel",
+    "total_stats": 920,
+    "form_stage": "最终形态",
+    "form_type": "首领形态",
+    "shiny": false
+  }
+]

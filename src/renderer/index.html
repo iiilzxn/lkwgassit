@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宠物对战模拟器</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <h1 class="app-title">宠物对战模拟器</h1>
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="pokedex">宠物图鉴</button>
+    <button class="tab-btn" data-tab="skills">技能图鉴</button>
+    <button class="tab-btn" data-tab="ability-calc">能力计算器</button>
+    <button class="tab-btn" data-tab="damage-calc">伤害计算器</button>
+    <button class="tab-btn" data-tab="teams">队伍管理</button>
+    <button class="tab-btn tab-disabled" disabled title="即将推出">对战 (开发中)</button>
+  </nav>
+</header>
+
+<main class="app-main">
+  <!-- 宠物图鉴 -->
+  <section id="tab-pokedex" class="tab-content">
+    <div class="section-header">
+      <h2>宠物图鉴</h2>
+      <button class="btn btn-sm btn-secondary" onclick="exportPets()" title="导出宠物数据">📤 导出</button>
+      <button class="btn btn-sm btn-secondary" onclick="importPets()" title="导入宠物数据">📥 导入</button>
+      <button class="btn" onclick="showPetForm()">+ 添加宠物</button>
+    </div>
+    <div class="filter-bar" id="pet-filter-bar">
+      <input type="text" id="filter-name" placeholder="搜索名称..." class="filter-input">
+      <select id="filter-element" class="filter-select">
+        <option value="">全部系别</option>
+      </select>
+      <select id="filter-sort" class="filter-select">
+        <option value="total">种族值和</option>
+        <option value="hp">HP</option>
+        <option value="attack">攻击</option>
+        <option value="defense">防御</option>
+        <option value="magic_attack">魔攻</option>
+        <option value="magic_defense">魔防</option>
+        <option value="speed">速度</option>
+      </select>
+      <button id="filter-order" class="btn-sm btn-secondary" title="切换升序/降序">↓ 降序</button>
+      <span id="filter-count" class="filter-count"></span>
+    </div>
+    <div id="pet-list" class="card-grid"></div>
+  </section>
+
+  <!-- 技能图鉴 -->
+  <section id="tab-skills" class="tab-content" style="display:none">
+    <div class="section-header">
+      <h2>技能图鉴</h2>
+      <button class="btn btn-sm btn-secondary" onclick="exportSkills()" title="导出技能数据">📤 导出</button>
+      <button class="btn btn-sm btn-secondary" onclick="importSkills()" title="导入技能数据">📥 导入</button>
+      <button class="btn" onclick="showSkillForm()">+ 添加技能</button>
+    </div>
+    <div id="skill-list" class="card-grid"></div>
+  </section>
+
+  <!-- 能力计算器 -->
+  <section id="tab-ability-calc" class="tab-content" style="display:none">
+    <div class="section-header"><h2>能力值计算器</h2></div>
+    <div id="ability-calc-content"></div>
+  </section>
+
+  <!-- 伤害计算器 -->
+  <section id="tab-damage-calc" class="tab-content" style="display:none">
+    <div class="section-header"><h2>伤害计算器</h2></div>
+    <div id="damage-calc-content"></div>
+  </section>
+
+  <!-- 队伍管理 -->
+  <section id="tab-teams" class="tab-content" style="display:none">
+    <div class="section-header"><h2>队伍管理</h2></div>
+    <div id="teams-content"></div>
+  </section>
+
+  <!-- 对战 (占位) -->
+  <section id="tab-battle" class="tab-content" style="display:none">
+    <div class="placeholder">对战功能开发中...</div>
+  </section>
+</main>
+
+<div id="modal-container"></div>
+
+<!-- 调试：页面运行时错误（有错误时会显示） -->
+<div id="global-error" style="position:fixed;bottom:0;left:0;right:0;background:#300;color:#f66;padding:8px 16px;font-size:0.75em;z-index:9999;display:none;white-space:pre-wrap;max-height:200px;overflow-y:auto;border-top:2px solid #f00;"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

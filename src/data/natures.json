@@ -1,0 +1,13 @@
+{
+  "natures": {
+    "固执": { "name": "固执", "boost": "attack",       "nerf": "magic_attack", "boost_factor": 1.2, "nerf_factor": 0.9 },
+    "开朗": { "name": "开朗", "boost": "speed",        "nerf": "magic_attack", "boost_factor": 1.2, "nerf_factor": 0.9 },
+    "保守": { "name": "保守", "boost": "magic_attack", "nerf": "attack",       "boost_factor": 1.2, "nerf_factor": 0.9 },
+    "胆小": { "name": "胆小", "boost": "speed",        "nerf": "attack",       "boost_factor": 1.2, "nerf_factor": 0.9 },
+    "踏实": { "name": "踏实", "boost": "hp",           "nerf": "speed",        "boost_factor": 1.2, "nerf_factor": 0.9 },
+    "勇敢": { "name": "勇敢", "boost": "attack",       "nerf": "speed",        "boost_factor": 1.2, "nerf_factor": 0.9 },
+    "沉默": { "name": "沉默", "boost": "hp",           "nerf": "attack",       "boost_factor": 1.2, "nerf_factor": 0.9 },
+    "平和": { "name": "平和", "boost": "hp",           "nerf": "magic_attack", "boost_factor": 1.2, "nerf_factor": 0.9 },
+    "冷静": { "name": "冷静", "boost": "magic_attack", "nerf": "speed",        "boost_factor": 1.2, "nerf_factor": 0.9 }
+  }
+}

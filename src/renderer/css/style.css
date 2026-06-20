@@ -1,0 +1,882 @@
+/* ===== 变量 ===== */
+:root {
+  --bg: #1a1a2e;
+  --bg-card: #16213e;
+  --bg-soft: #0f3460;
+  --text: #e0e0e0;
+  --text-muted: #a0a0b0;
+  --accent: #e94560;
+  --accent2: #53a8b6;
+  --success: #4ecca3;
+  --warning: #f0a500;
+  --danger: #e94560;
+  --border: #2a2a4a;
+  --radius: 10px;
+  --shadow: 0 4px 12px rgba(0,0,0,0.3);
+
+  /* 属性颜色 */
+  --type-normal: #A8A878; --type-grass: #78C850; --type-fire: #F08030;
+  --type-water: #6890F0; --type-light: #F8D030; --type-ground: #E0C068;
+  --type-ice: #98D8D8; --type-dragon: #7038F8; --type-electric: #F8D030;
+  --type-poison: #A040A0; --type-bug: #A8B820; --type-fighting: #C03028;
+  --type-flying: #A890F0; --type-cute: #F090B0; --type-ghost: #705898;
+  --type-dark: #705848; --type-steel: #B8B8D0; --type-mystic: #F85888;
+}
+
+/* ===== 基础 ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ===== 头部 ===== */
+.app-header {
+  background: var(--bg-card);
+  border-bottom: 2px solid var(--border);
+  padding: 12px 24px;
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; gap: 24px;
+  flex-wrap: wrap;
+}
+.app-title { font-size: 1.4em; color: var(--accent); white-space: nowrap; }
+
+/* ===== 标签导航 ===== */
+.tab-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.tab-btn {
+  background: transparent; color: var(--text-muted); border: 1px solid var(--border);
+  padding: 6px 16px; border-radius: 20px; cursor: pointer;
+  font-size: 0.9em; transition: all 0.2s;
+}
+.tab-btn:hover { background: var(--bg-soft); color: var(--text); }
+.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tab-btn.tab-disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ===== 主体 ===== */
+.app-main { padding: 20px 24px; max-width: 1400px; margin: 0 auto; }
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.section-header h2 { font-size: 1.3em; }
+
+/* ===== 筛选栏 ===== */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+.filter-input {
+  flex: 1;
+  min-width: 160px;
+  max-width: 260px;
+  padding: 6px 10px;
+  font-size: 0.85em;
+}
+.filter-select {
+  padding: 6px 10px;
+  font-size: 0.85em;
+  min-width: 100px;
+}
+.filter-count {
+  font-size: 0.8em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+/* 宠物种族值和 */
+.pet-total {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8em;
+  color: var(--accent2);
+}
+.pet-total strong {
+  font-family: monospace;
+  font-size: 1.1em;
+}
+
+/* ===== 卡片 ===== */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px; cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.card-header strong { font-size: 1.1em; }
+.card-body { font-size: 0.85em; color: var(--text-muted); line-height: 1.6; }
+
+/* 宠物卡片 */
+.pet-number { font-size: 0.75em; color: var(--text-muted); font-family: monospace; }
+.pet-name-en { font-size: 0.8em; color: var(--text-muted); font-style: italic; }
+.pet-types { font-weight: bold; color: var(--accent2); margin-bottom: 4px; }
+.pet-willpower { font-size: 0.8em; color: var(--text-muted); margin-bottom: 4px; }
+.pet-willpower span { color: var(--warning); font-weight: bold; }
+.pet-stats-small { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; font-size: 0.8em; }
+.pet-stats-small span { white-space: nowrap; }
+.pet-thumb {
+  width: 80px; height: 80px; object-fit: contain;
+  border-radius: 6px; margin-bottom: 8px;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.pet-card { position: relative; }
+.pet-card .btn-danger { position: absolute; top: 8px; right: 8px; }
+
+/* 技能卡片 */
+.skill-type-badge, .skill-cat-badge {
+  font-size: 0.75em; padding: 2px 8px; border-radius: 10px; color: #fff;
+}
+.cat-physical { background: #c03028; }
+.cat-magical { background: #6890f0; }
+.cat-status { background: #78c850; }
+.cat-defense { background: #a89040; }
+
+.skill-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.tag {
+  font-size: 0.7em; background: var(--bg-soft); color: var(--accent2);
+  padding: 2px 8px; border-radius: 10px;
+}
+.skill-desc { font-size: 0.8em; margin-top: 6px; color: var(--text-muted); }
+
+/* 属性颜色类 */
+.type-normal{background:var(--type-normal)}.type-grass{background:var(--type-grass)}.type-fire{background:var(--type-fire)}.type-water{background:var(--type-water)}.type-light{background:var(--type-light)}.type-ground{background:var(--type-ground)}.type-ice{background:var(--type-ice)}.type-dragon{background:var(--type-dragon)}.type-electric{background:var(--type-electric)}.type-poison{background:var(--type-poison)}.type-bug{background:var(--type-bug)}.type-fighting{background:var(--type-fighting)}.type-flying{background:var(--type-flying)}.type-cute{background:var(--type-cute)}.type-ghost{background:var(--type-ghost)}.type-dark{background:var(--type-dark)}.type-steel{background:var(--type-steel)}.type-mystic{background:var(--type-mystic)}
+
+/* ===== 按钮 ===== */
+.btn {
+  background: var(--accent); color: #fff; border: none;
+  padding: 8px 20px; border-radius: 8px; cursor: pointer;
+  font-size: 0.9em; transition: opacity 0.2s;
+}
+.btn:hover { opacity: 0.85; }
+.btn-secondary { background: var(--bg-soft); }
+.btn-danger { background: var(--danger); }
+.btn-sm { padding: 4px 12px; font-size: 0.75em; border-radius: 6px; }
+
+/* ===== 表单 ===== */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.form-grid-6 { grid-template-columns: repeat(3, 1fr); }
+.form-row { margin-bottom: 12px; }
+label { font-size: 0.85em; color: var(--text-muted); display: flex; flex-direction: column; gap: 4px; }
+input, select, textarea {
+  background: var(--bg); color: var(--text); border: 1px solid var(--border);
+  padding: 7px 10px; border-radius: 6px; font-size: 0.9em;
+  font-family: inherit;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+
+/* ===== 模态框 ===== */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7); z-index: 200;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding-top: 40px; overflow-y: auto;
+}
+.modal {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 24px; max-width: 700px; width: 90%;
+  max-height: 85vh; overflow-y: auto;
+}
+.modal h2 { margin-bottom: 16px; color: var(--accent); }
+.modal h3 { margin: 16px 0 8px; font-size: 1em; color: var(--accent2); }
+.modal h4 { margin: 12px 0 6px; font-size: 0.9em; color: var(--accent2); }
+.modal-actions { display: flex; gap: 10px; margin-top: 16px; justify-content: flex-end; }
+
+/* 表单行内错误 */
+.form-error {
+  display: none;
+  color: var(--danger);
+  background: rgba(233, 69, 96, 0.08);
+  border: 1px solid var(--danger);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 0.85em;
+}
+
+/* 标签选择 */
+.tag-select { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag-check {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--bg); padding: 4px 10px; border-radius: 16px;
+  cursor: pointer; font-size: 0.8em;
+}
+
+/* ===== 计算器面板 ===== */
+.calc-panel {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+}
+.result-panel {
+  margin-top: 16px; padding: 16px;
+  background: var(--bg); border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+/* ===== 表格 ===== */
+.stat-table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+.stat-table th { text-align: left; color: var(--text-muted); padding: 6px 8px; border-bottom: 1px solid var(--border); }
+.stat-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); }
+.stat-val { font-weight: bold; color: var(--accent2); font-family: monospace; font-size: 1.1em; }
+
+/* ===== 伤害结果 ===== */
+.damage-breakdown { line-height: 1.8; }
+.damage-breakdown p { margin-bottom: 8px; }
+.formula { color: var(--text-muted); font-size: 0.85em; margin-top: 8px; font-family: monospace; }
+
+/* ===== 天分行 ===== */
+.talent-row { display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 10px; border-radius: 8px; }
+.talent-row select { width: 80px; }
+.talent-row input { width: 60px; }
+
+/* ===== 伤害计算器三栏布局 ===== */
+.dc-top-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.dc-bottom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+.dc-column {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+.dc-column h4 {
+  font-size: 0.95em;
+  color: var(--accent2);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.dc-column label {
+  margin-bottom: 6px;
+}
+
+/* 天分小区域 */
+.dc-talent-section { margin-top: 10px; }
+.dc-talent-section h5 {
+  font-size: 0.8em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dc-talent-rows { display: flex; flex-direction: column; gap: 6px; }
+.dc-talent-rows .talent-row select { width: 70px; font-size: 0.8em; }
+.dc-talent-rows .talent-row input { width: 55px; font-size: 0.8em; }
+
+/* 伤害计算器宠物图片 */
+.dc-pet-img {
+  text-align: center;
+  margin-bottom: 8px;
+}
+.dc-pet-thumb {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+/* 能力值小面板 */
+.dc-stats-box {
+  margin-top: 12px;
+  padding: 10px;
+  background: var(--bg-card);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+.stat-mini-header {
+  font-size: 0.85em;
+  font-weight: bold;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.stat-mini { font-size: 0.75em; color: var(--text-muted); margin-bottom: 6px; }
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px 8px;
+  font-size: 0.8em;
+}
+.stat-grid div:nth-child(odd) { color: var(--text-muted); }
+.stat-num {
+  font-weight: bold;
+  color: var(--accent2);
+  font-family: monospace;
+  text-align: right;
+}
+
+/* 伤害结果面板 */
+.dc-result-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.dc-result-placeholder {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+}
+.damage-result-final {
+  text-align: center;
+  padding: 10px 0;
+}
+.damage-number {
+  font-size: 3em;
+  font-weight: bold;
+  color: var(--danger);
+  font-family: monospace;
+  line-height: 1;
+}
+.damage-label {
+  font-size: 1em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.damage-meta {
+  font-size: 0.8em;
+  color: var(--text);
+  margin-bottom: 4px;
+  line-height: 1.6;
+}
+.damage-meta strong { color: var(--accent2); }
+
+/* 剩余生命 */
+.damage-remaining {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  text-align: center;
+  font-size: 0.8em;
+  color: var(--text-muted);
+}
+.remaining-hp {
+  font-size: 1.4em;
+  font-weight: bold;
+  color: var(--success);
+  font-family: monospace;
+}
+.remaining-hp small {
+  font-size: 0.7em;
+  color: var(--text-muted);
+  font-weight: normal;
+}
+.remaining-pct {
+  font-size: 0.9em;
+  color: var(--accent2);
+}
+
+/* 参数栏 */
+.dc-param-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  flex-wrap: wrap;
+  font-size: 0.85em;
+}
+.dc-param-bar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85em;
+  flex-direction: row;
+}
+.dc-param-bar input {
+  padding: 4px 6px;
+  font-size: 0.85em;
+}
+.param-sep {
+  color: var(--border);
+  font-size: 1.2em;
+}
+
+/* 技能详情 */
+.dc-skill-info {
+  margin-top: 8px;
+  padding: 10px;
+  background: var(--bg-card);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+/* ===== 宠物搜索选择器 ===== */
+.dc-pet-picker {
+  position: relative;
+  margin-bottom: 10px;
+}
+.dc-pet-picker label {
+  margin-bottom: 4px;
+}
+.dc-pet-picker input[type="text"] {
+  width: 100%;
+  padding: 6px 10px;
+  font-size: 0.85em;
+}
+.dc-suggestions {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 0 0 8px 8px;
+  z-index: 50;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+}
+.dc-suggest-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  cursor: pointer;
+  font-size: 0.85em;
+  transition: background 0.1s;
+  border-bottom: 1px solid var(--border);
+}
+.dc-suggest-item:last-child { border-bottom: none; }
+.dc-suggest-item:hover,
+.dc-suggest-active { background: var(--bg-soft); }
+.dc-suggest-name {
+  font-weight: bold;
+  color: var(--text);
+  flex: 1;
+}
+.dc-suggest-num {
+  font-size: 0.8em;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+.dc-suggest-els {
+  font-size: 0.75em;
+  color: var(--accent2);
+}
+.dc-suggest-empty {
+  padding: 12px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85em;
+}
+.dc-pet-selected {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dc-selected-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-soft);
+  color: var(--accent2);
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  font-weight: bold;
+}
+.dc-selected-badge small {
+  font-weight: normal;
+  color: var(--text-muted);
+  font-size: 0.85em;
+}
+.skill-detail { font-size: 0.85em; line-height: 1.6; }
+.skill-detail strong { color: var(--text); }
+
+/* 计算步骤 */
+.dc-steps-box {
+  padding: 4px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+.calc-steps { font-size: 0.85em; line-height: 1.8; }
+.step-section { margin-bottom: 14px; }
+.step-title {
+  font-weight: bold;
+  color: var(--accent2);
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed var(--border);
+}
+.step-line {
+  padding: 2px 0;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+.step-line b { color: var(--text); }
+.step-formula {
+  padding: 3px 0;
+  color: var(--text);
+  font-family: monospace;
+  font-size: 0.9em;
+}
+.step-formula b { color: var(--accent2); }
+
+/* ===== 性格管理 ===== */
+.nature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.nature-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-radius: 6px;
+  font-size: 0.85em;
+}
+.nature-item strong { color: var(--accent2); }
+.nature-preset {
+  opacity: 0.7;
+  border-left: 3px solid var(--border);
+}
+
+/* ===== 宠物图片预览 ===== */
+.pet-img-preview {
+  margin-top: 8px;
+  text-align: center;
+}
+.pet-img-preview small {
+  color: var(--text-muted);
+  font-size: 0.75em;
+}
+
+/* ===== 图片选择器 ===== */
+.img-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+}
+.img-picker-item {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 6px;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s, transform 0.1s;
+}
+.img-picker-item:hover {
+  border-color: var(--accent2);
+  transform: scale(1.05);
+}
+.img-picker-item img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.img-picker-item span {
+  display: block;
+  font-size: 0.65em;
+  color: var(--text-muted);
+  margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== 杂项 ===== */
+.empty { text-align: center; padding: 40px; color: var(--text-muted); font-size: 1.1em; }
+.placeholder { text-align: center; padding: 80px 20px; color: var(--text-muted); font-size: 1.5em; }
+.mt-2 { margin-top: 8px; }
+
+/* ===== 队伍管理 ===== */
+
+/* 队伍列表 */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.team-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  position: relative;
+  transition: border-color 0.15s;
+}
+.team-card:hover { border-color: var(--accent2); }
+.team-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.team-card-name { font-size: 1.1em; font-weight: 600; cursor: pointer; }
+.team-card-name:hover { color: var(--accent2); }
+.team-name-edit { display: flex; align-items: center; gap: 4px; }
+.btn-name-ok, .btn-name-cancel {
+  background: transparent; border: 1px solid var(--border);
+  border-radius: 4px; cursor: pointer; padding: 2px 6px;
+  font-size: 0.85em; line-height: 1; transition: all 0.15s;
+}
+.btn-name-ok:hover { color: var(--success); border-color: var(--success); }
+.btn-name-cancel:hover { color: var(--danger); border-color: var(--danger); }
+.team-card-count { font-size: 0.8em; color: var(--text-muted); }
+.team-card-pets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 12px;
+  min-height: 24px;
+}
+.team-card-pet {
+  font-size: 0.75em;
+  background: var(--bg);
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: var(--text-secondary);
+}
+.team-card-pet.empty { padding: 0; color: var(--text-muted); font-size: 0.7em; }
+.team-card-actions {
+  display: flex;
+  gap: 8px;
+}
+.team-card .btn-reset {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.7em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.team-card .btn-reset:hover { color: var(--danger); border-color: var(--danger); }
+
+/* 队伍编辑器 - 导航栏 */
+.te-nav-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.te-nav-bar .te-nav-title { font-size: 1.2em; font-weight: 600; flex: 1; text-align: center; }
+.te-nav-bar button { min-width: 36px; }
+
+/* 队伍编辑器 - 主体布局 */
+.te-main {
+  display: flex;
+  gap: 16px;
+  min-height: 500px;
+}
+.te-left {
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.te-right {
+  flex: 2;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  min-width: 280px;
+  overflow-y: auto;
+  max-height: 600px;
+}
+
+/* 宠物槽位 */
+.te-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.te-slot {
+  background: var(--bg);
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  min-height: 80px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.te-slot:hover { border-color: var(--accent2); }
+.te-slot.filled { border-style: solid; border-color: var(--border); background: var(--bg-card); }
+.te-slot.selected { border-color: var(--accent2); box-shadow: 0 0 8px rgba(83,168,182,0.3); }
+.te-slot .slot-num {
+  font-size: 0.7em;
+  color: var(--text-muted);
+  position: absolute;
+  top: 4px;
+  left: 8px;
+}
+.te-slot .slot-pet-name { font-size: 0.9em; font-weight: 600; margin: 4px 0; }
+.te-slot .slot-pet-elements { font-size: 0.7em; color: var(--text-secondary); }
+.te-slot .slot-empty-text { color: var(--text-muted); font-size: 0.8em; }
+.te-slot .btn-slot-delete {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.85em;
+  padding: 0 4px;
+  line-height: 1;
+  border-radius: 50%;
+  transition: color 0.15s, background 0.15s;
+}
+.te-slot .btn-slot-delete:hover { color: #fff; background: var(--danger); }
+
+/* 宠物搜索区 */
+.te-pet-search {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  flex: 1;
+  overflow-y: auto;
+  max-height: 300px;
+}
+.te-pet-search .filter-bar { margin-bottom: 10px; }
+.te-pet-search .filter-bar input,
+.te-pet-search .filter-bar select { font-size: 0.8em; padding: 4px 8px; }
+.te-search-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 6px;
+}
+.te-search-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  cursor: pointer;
+  font-size: 0.8em;
+  transition: border-color 0.15s;
+  text-align: center;
+}
+.te-search-item:hover { border-color: var(--accent2); }
+.te-search-item.selected { border-color: var(--accent2); background: rgba(83,168,182,0.1); }
+.te-search-item .tsi-name { font-weight: 600; }
+.te-search-item .tsi-elements { color: var(--text-muted); font-size: 0.85em; }
+.te-search-item .tsi-total { color: var(--accent); font-size: 0.8em; }
+.te-search-item.in-team { opacity: 0.5; }
+
+/* 右侧配置面板 */
+.te-config-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 0.9em;
+}
+.te-config .config-section { margin-bottom: 16px; }
+.te-config .config-section h4 {
+  font-size: 0.85em;
+  color: var(--accent2);
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+}
+.te-config .pet-info-display {
+  text-align: center;
+  margin-bottom: 12px;
+}
+.te-config .pet-info-display img {
+  width: 64px; height: 64px; object-fit: contain;
+  border-radius: 8px; margin-bottom: 4px;
+}
+.te-config .pet-info-display .pid-name { font-size: 1.1em; font-weight: 600; }
+.te-config .pet-info-display .pid-elements { font-size: 0.8em; color: var(--text-secondary); }
+.te-config .pid-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px 8px;
+  font-size: 0.7em;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+.te-config select, .te-config input[type="number"] {
+  width: 100%;
+  padding: 6px 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 0.85em;
+}
+.te-config .talent-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 4px;
+  align-items: center;
+}
+.te-config .talent-row select { width: auto; flex: 1; }
+.te-config .talent-row input { width: 60px; }
+.te-config .skill-slot-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 4px;
+  align-items: center;
+}
+.te-config .skill-slot-row select { flex: 1; font-size: 0.8em; }
+.te-config .fifth-skill-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font-size: 0.85em;
+}
+.te-config .fifth-skill-row label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.te-config .btn-add-slot {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  font-size: 0.9em;
+}
+.te-config .form-error { margin-bottom: 8px; }

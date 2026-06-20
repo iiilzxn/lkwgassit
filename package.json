@@ -1,0 +1,17 @@
+{
+  "name": "pet-battle-simulator",
+  "version": "1.0.0",
+  "description": "单机双人回合制宠物对战模拟器",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc && npm run copy-assets",
+    "copy-assets": "node -e \"var fs=require('fs');fs.mkdirSync('dist/renderer/css',{recursive:true});fs.mkdirSync('dist/data',{recursive:true});fs.mkdirSync('dist/pet_img',{recursive:true});fs.cpSync('src/renderer/index.html','dist/renderer/index.html');fs.cpSync('src/renderer/css/style.css','dist/renderer/css/style.css');['elements.json','natures.json','pets.json','skills.json'].forEach(f=>fs.cpSync('src/data/'+f,'dist/data/'+f));try{fs.cpSync('src/pet_img','dist/pet_img',{recursive:true})}catch(e){}\"",
+    "start": "npm run build && electron .",
+    "dev": "npm run build && electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "typescript": "^5.6.0"
+  },
+  "dependencies": {}
+}
