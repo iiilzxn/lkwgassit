@@ -99,6 +99,20 @@ ipcMain.handle('list-pet-images', async () => {
   }
 });
 
+/** 切换菜单栏显示/隐藏 */
+ipcMain.handle('set-menu-bar-visibility', async (_event, visible: boolean) => {
+  if (mainWindow) {
+    mainWindow.setMenuBarVisibility(visible);
+    return visible;
+  }
+  return null;
+});
+
+/** 获取菜单栏可见状态 */
+ipcMain.handle('get-menu-bar-visibility', async () => {
+  return mainWindow ? mainWindow.isMenuBarVisible() : true;
+});
+
 /** 导出文件：弹出保存对话框，写入内容 */
 ipcMain.handle('export-file', async (_event, opts: { defaultName: string; content: string }) => {
   if (!mainWindow) return { success: false, error: '无窗口' };

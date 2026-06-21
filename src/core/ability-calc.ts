@@ -21,7 +21,7 @@ export function calcNonHPStat(
 ): number {
   const L = (base_stat + talent_val * 3) / 100;
   const raw = (L * level + L * 50 + 10) * nature_mod + 50;
-  return Math.floor(raw);
+  return Math.ceil(raw);
 }
 
 /** 计算HP能力值 */
@@ -33,7 +33,7 @@ export function calcHPStat(
 ): number {
   const L = (base_hp + talent_val * 3) / 100;
   const raw = ((2 * L + 1) * level + L * 50 + 10) * nature_mod + 100;
-  return Math.floor(raw);
+  return Math.ceil(raw);
 }
 
 /** 获取性格对某项能力的修正系数 */

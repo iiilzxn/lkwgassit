@@ -18,6 +18,20 @@
     <button class="tab-btn" data-tab="teams">队伍管理</button>
     <button class="tab-btn tab-disabled" disabled title="即将推出">对战 (开发中)</button>
   </nav>
+  <div class="header-spacer"></div>
+  <div class="header-settings" id="header-settings">
+    <button class="settings-btn" onclick="toggleSettingsMenu()" title="设置">⚙ 设置</button>
+    <div class="settings-dropdown" id="settings-dropdown" style="display:none;">
+      <div class="settings-item" onclick="cycleTheme()">
+        <span class="settings-label">主题</span>
+        <span class="settings-value" id="settings-theme-label">🌙 深色</span>
+      </div>
+      <div class="settings-item" onclick="toggleMenuBar()">
+        <span class="settings-label">菜单栏</span>
+        <span class="settings-value" id="settings-menubar-label">显示中</span>
+      </div>
+    </div>
+  </div>
 </header>
 
 <main class="app-main">
@@ -56,6 +70,20 @@
       <button class="btn btn-sm btn-secondary" onclick="exportSkills()" title="导出技能数据">📤 导出</button>
       <button class="btn btn-sm btn-secondary" onclick="importSkills()" title="导入技能数据">📥 导入</button>
       <button class="btn" onclick="showSkillForm()">+ 添加技能</button>
+    </div>
+    <div class="filter-bar" id="skill-filter-bar">
+      <input type="text" id="sk-filter-name" placeholder="搜索技能名称..." class="filter-input">
+      <select id="sk-filter-category" class="filter-select">
+        <option value="">全部类型</option>
+        <option value="physical">物理攻击</option>
+        <option value="magical">魔法攻击</option>
+        <option value="defense">防御</option>
+        <option value="status">状态</option>
+      </select>
+      <select id="sk-filter-element" class="filter-select">
+        <option value="">全部属性</option>
+      </select>
+      <span id="sk-filter-count" class="filter-count"></span>
     </div>
     <div id="skill-list" class="card-grid"></div>
   </section>

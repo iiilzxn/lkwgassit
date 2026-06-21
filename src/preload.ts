@@ -21,4 +21,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
     ipcRenderer.invoke('export-file', { defaultName, content }),
   openFileDialog: (): Promise<{ success: boolean; error?: string; content?: string }> =>
     ipcRenderer.invoke('import-file', {}),
+  // 菜单栏可见性
+  setMenuBarVisibility: (visible: boolean): Promise<boolean | null> =>
+    ipcRenderer.invoke('set-menu-bar-visibility', visible),
+  getMenuBarVisibility: (): Promise<boolean> =>
+    ipcRenderer.invoke('get-menu-bar-visibility'),
 });

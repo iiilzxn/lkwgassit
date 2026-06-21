@@ -65,7 +65,7 @@ export function calcDisplayPower(
     * type_mod
     * power_level;
 
-  return Math.floor(displayPower);
+  return displayPower;
 }
 
 /**
@@ -77,7 +77,7 @@ export function calcActualDamage(
   display_power: number,
 ): number {
   const raw = (attack_stat * display_power * 0.9024) / defense_stat;
-  return Math.max(1, Math.floor(raw));
+  return Math.max(1, Math.ceil(raw));
 }
 
 // ===== 综合计算 =====
@@ -160,7 +160,7 @@ export function calcDamage(input: DamageInput): DamageResult {
     power_level,
     breakdown: [
       `攻击: ${attack_stat} (${skill.category === 'physical' ? '物攻' : '魔攻'}) vs 防御: ${defense_stat}`,
-      `基础威力: ${skill.base_power} × ${counter_multiplier}(倍数) = ${Math.floor(skill.base_power * counter_multiplier)}`,
+      `基础威力: ${skill.base_power} × ${counter_multiplier}(倍数) = ${skill.base_power * counter_multiplier}`,
       `固定威力加成: +${fixed_power_boost} | 威力乘区: ×${power_multiplier}`,
       `本系加成: ×${stab} | 克制系数: ×${type_mod} | 能力等级: ×${power_level.toFixed(2)}`,
       `显示威力: ${display_power}`,
@@ -187,7 +187,7 @@ export function calcWillpowerDamage(
   const counter_mult = is_counter_status ? 1.5 : 1.0;
 
   const base_power = 80 * counter_mult;
-  const display_power = Math.floor(base_power * type_mod);
+  const display_power = base_power * type_mod;
   const actual_damage = calcActualDamage(attack_stat, defense_stat, display_power);
 
   return {

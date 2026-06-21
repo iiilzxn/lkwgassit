@@ -12,6 +12,8 @@ interface Window {
     invoke: (channel: string, ...args: unknown[]) => Promise<unknown>;
     saveFileDialog: (defaultName: string, content: string) => Promise<{ success: boolean; error?: string }>;
     openFileDialog: () => Promise<{ success: boolean; error?: string; content?: string }>;
+    setMenuBarVisibility: (visible: boolean) => Promise<boolean | null>;
+    getMenuBarVisibility: () => Promise<boolean>;
   };
 }
 
@@ -126,6 +128,99 @@ const STAT_LABELS: Record<StatKey, string> = {
 
 const ELEMENT_INDEX: Record<string, number> = {};
 ELEMENTS.forEach((el, i) => { ELEMENT_INDEX[el.id] = i; });
+
+// ===== 主题管理 =====
+
+type ThemeMode = 'dark' | 'light' | 'system';
+let _theme: ThemeMode = 'dark';
+let _menuBarVisible: boolean = true;
+
+const THEME_LABELS: Record<ThemeMode, string> = {
+  dark: '🌙 深色',
+  light: '☀️ 浅色',
+  system: '💻 系统',
+};
+
+function loadTheme(): void {
+  const saved = localStorage.getItem('theme') as ThemeMode | null;
+  _theme = saved && ['dark', 'light', 'system'].includes(saved) ? saved : 'dark';
+  applyTheme();
+  // 监听系统主题变化
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    mq.addEventListener('change', () => { if (_theme === 'system') applyTheme(); });
+  }
+}
+
+function applyTheme(): void {
+  let resolved: 'dark' | 'light';
+  if (_theme === 'system') {
+    resolved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  } else {
+    resolved = _theme;
+  }
+  document.documentElement.setAttribute('data-theme', resolved);
+
+  // 更新设置面板中的主题标签
+  const label = document.getElementById('settings-theme-label');
+  if (label) label.textContent = THEME_LABELS[_theme];
+}
+
+function cycleTheme(): void {
+  const modes: ThemeMode[] = ['dark', 'light', 'system'];
+  const idx = modes.indexOf(_theme);
+  _theme = modes[(idx + 1) % modes.length];
+  localStorage.setItem('theme', _theme);
+  applyTheme();
+}
+
+/** 切换设置菜单显示 */
+function toggleSettingsMenu(): void {
+  const dropdown = document.getElementById('settings-dropdown');
+  if (!dropdown) return;
+  dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
+}
+
+/** 点击外部关闭设置菜单 */
+document.addEventListener('click', (e: MouseEvent) => {
+  const settings = document.getElementById('header-settings');
+  const dropdown = document.getElementById('settings-dropdown');
+  if (settings && dropdown && !settings.contains(e.target as Node)) {
+    dropdown.style.display = 'none';
+  }
+});
+
+/** 切换菜单栏可见性 */
+async function toggleMenuBar(): Promise<void> {
+  _menuBarVisible = !_menuBarVisible;
+  const api = window.electronAPI;
+  if (api) {
+    await api.setMenuBarVisibility(_menuBarVisible);
+  }
+  localStorage.setItem('menu_bar_visible', String(_menuBarVisible));
+  updateMenuBarLabel();
+}
+
+/** 加载菜单栏设置 */
+async function loadMenuBarSetting(): Promise<void> {
+  const saved = localStorage.getItem('menu_bar_visible');
+  _menuBarVisible = saved !== null ? saved === 'true' : true;
+  const api = window.electronAPI;
+  if (api) {
+    await api.setMenuBarVisibility(_menuBarVisible);
+  }
+  updateMenuBarLabel();
+}
+
+function updateMenuBarLabel(): void {
+  const label = document.getElementById('settings-menubar-label');
+  if (label) label.textContent = _menuBarVisible ? '显示中' : '已隐藏';
+}
+
+/** 暴露给全局作用域 */
+(window as any).cycleTheme = cycleTheme;
+(window as any).toggleSettingsMenu = toggleSettingsMenu;
+(window as any).toggleMenuBar = toggleMenuBar;
 
 // ===== 工具函数 =====
 
@@ -274,6 +369,11 @@ let teFilterElement: string = '';
 let teSortKey: string = 'total';
 let teSortDesc: boolean = true;
 
+// 队伍编辑器技能筛选状态
+let teSkillFilterName: string = '';
+let teSkillFilterCategory: string = '';
+let teSkillFilterElement: string = '';
+
 /** 生成性格下拉选项 */
 function natureOptions(selected?: string): string {
   const all = getAllNatures();
@@ -307,12 +407,12 @@ function getNatureModifier(nature: Nature, stat: StatKey): number {
 
 function calcHPStat(base_hp: number, level: number, talent_val: number, nature_mod: number): number {
   const L = (base_hp + talent_val * 3) / 100;
-  return Math.floor(((2 * L + 1) * level + L * 50 + 10) * nature_mod + 100);
+  return Math.ceil(((2 * L + 1) * level + L * 50 + 10) * nature_mod + 100);
 }
 
 function calcNonHPStat(base_stat: number, level: number, talent_val: number, nature_mod: number): number {
   const L = (base_stat + talent_val * 3) / 100;
-  return Math.floor((L * level + L * 50 + 10) * nature_mod + 50);
+  return Math.ceil((L * level + L * 50 + 10) * nature_mod + 50);
 }
 
 function calcAllStats(base: BaseStats, nature: Nature, level: number, talent: TalentConfig): ComputedStats {
@@ -354,11 +454,11 @@ function calcDisplayPower(
   const effective_base = skill.base_power * counter_mult;
   const stab = getSTAB(petEls, skill.type);
   const typeMod = getTypeMultiplier(skill.type, defenderEls);
-  return Math.floor((effective_base + fixed_power_boost) * power_multiplier * stab * typeMod * powerLevel);
+  return (effective_base + fixed_power_boost) * power_multiplier * stab * typeMod * powerLevel;
 }
 
 function calcActualDamage(atkStat: number, defStat: number, displayPower: number): number {
-  return Math.max(1, Math.floor((atkStat * displayPower * 0.9024) / defStat));
+  return Math.max(1, Math.ceil((atkStat * displayPower * 0.9024) / defStat));
 }
 
 // ===== UI 基础 =====
@@ -381,6 +481,8 @@ const DataPack = {
 function getEl<T extends HTMLElement>(id: string): T { return document.getElementById(id) as T; }
 
 function init(): void {
+  loadTheme();
+  loadMenuBarSetting();
   initTeams();
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => switchTab((btn as HTMLElement).dataset.tab!));
@@ -392,7 +494,7 @@ function switchTab(tabId: string): void {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', (b as HTMLElement).dataset.tab === tabId));
   document.querySelectorAll('.tab-content').forEach(c => (c as HTMLElement).style.display = c.id === 'tab-' + tabId ? 'block' : 'none');
   if (tabId === 'pokedex') { bindFilterEvents(); renderPetList(); }
-  if (tabId === 'skills') renderSkillList();
+  if (tabId === 'skills') { bindSkillFilterEvents(); renderSkillList(); }
   if (tabId === 'ability-calc') renderAbilityCalc();
   if (tabId === 'damage-calc') renderDamageCalc();
   if (tabId === 'teams') renderTeamList();
@@ -427,7 +529,63 @@ function bindFilterEvents(): void {
   });
 }
 
+/** 绑定技能筛选栏事件（仅首次） */
+let _skillFilterEventsBound = false;
+function bindSkillFilterEvents(): void {
+  if (_skillFilterEventsBound) return;
+  _skillFilterEventsBound = true;
+
+  const nameInput = getEl<HTMLInputElement>('sk-filter-name');
+  const catSelect = getEl<HTMLSelectElement>('sk-filter-category');
+  const elSelect = getEl<HTMLSelectElement>('sk-filter-element');
+
+  nameInput?.addEventListener('input', () => {
+    skillFilterName = nameInput.value;
+    renderSkillList();
+  });
+  catSelect?.addEventListener('change', () => {
+    skillFilterCategory = catSelect.value;
+    renderSkillList();
+  });
+  elSelect?.addEventListener('change', () => {
+    skillFilterElement = elSelect.value;
+    renderSkillList();
+  });
+}
+
 function closeModal(): void { getEl('modal-container').innerHTML = ''; }
+
+/** 自定义确认对话框 — 替代原生 confirm()，避免 Electron 焦点窃取问题 */
+function showConfirm(message: string, onConfirm: () => void): void {
+  const html = `
+  <div class="modal-overlay" id="confirm-modal">
+    <div class="modal" style="max-width:420px;text-align:center;">
+      <p style="margin:0 0 20px;font-size:1.05em;line-height:1.6;">${message}</p>
+      <div class="modal-actions" style="justify-content:center;">
+        <button class="btn btn-danger" id="confirm-btn-ok">确定</button>
+        <button class="btn btn-secondary" id="confirm-btn-cancel">取消</button>
+      </div>
+    </div>
+  </div>`;
+  getEl('modal-container').innerHTML = html;
+  getEl('confirm-btn-ok').addEventListener('click', () => { closeModal(); onConfirm(); });
+  getEl('confirm-btn-cancel').addEventListener('click', () => closeModal());
+}
+
+/** 自定义提示对话框 — 替代原生 alert()，避免 Electron 焦点窃取问题 */
+function showAlert(message: string, onClose?: () => void): void {
+  const html = `
+  <div class="modal-overlay" id="alert-modal">
+    <div class="modal" style="max-width:420px;text-align:center;">
+      <p style="margin:0 0 20px;font-size:1.05em;line-height:1.6;white-space:pre-wrap;">${message}</p>
+      <div class="modal-actions" style="justify-content:center;">
+        <button class="btn" id="alert-btn-ok">确定</button>
+      </div>
+    </div>
+  </div>`;
+  getEl('modal-container').innerHTML = html;
+  getEl('alert-btn-ok').addEventListener('click', () => { closeModal(); if (onClose) onClose(); });
+}
 
 // ===== 宠物图鉴 =====
 
@@ -436,6 +594,11 @@ let filterName: string = '';
 let filterElement: string = '';   // ElementId or ''
 let sortKey: string = 'total';    // 'total' | StatKey
 let sortDesc: boolean = true;     // true=降序, false=升序
+
+// 技能筛选状态
+let skillFilterName: string = '';
+let skillFilterCategory: string = '';  // SkillCategory or ''
+let skillFilterElement: string = '';   // ElementId or ''
 
 /** 计算种族值和 */
 function totalBaseStats(p: Pet): number {
@@ -475,6 +638,26 @@ function getFilteredPets(): Pet[] {
     }
     return sortDesc ? vb - va : va - vb;
   });
+
+  return result;
+}
+
+/** 获取筛选后的技能列表（类别 + 属性 + 名称模糊，AND 逻辑） */
+function getFilteredSkills(): Skill[] {
+  let result = [...skills];
+
+  if (skillFilterName.trim()) {
+    const kw = skillFilterName.trim().toLowerCase();
+    result = result.filter(s => s.name.toLowerCase().includes(kw));
+  }
+
+  if (skillFilterCategory) {
+    result = result.filter(s => s.category === skillFilterCategory);
+  }
+
+  if (skillFilterElement) {
+    result = result.filter(s => s.type === skillFilterElement);
+  }
 
   return result;
 }
@@ -653,7 +836,7 @@ async function showImagePicker(): Promise<void> {
   const images = window.electronAPI ? await window.electronAPI.listPetImages() : [];
 
   if (images.length === 0) {
-    alert('pet_img 目录下暂无图片文件\n\n请将图片放入 src/pet_img/ 文件夹后重新构建');
+    showAlert('pet_img 目录下暂无图片文件\n\n请将图片放入 src/pet_img/ 文件夹后重新构建');
     return;
   }
 
@@ -823,19 +1006,56 @@ async function savePet(editId: string): Promise<void> {
 
 function editPet(id: string): void { showPetForm(id); }
 function deletePet(id: string): void {
-  if (!confirm('确定删除吗？')) return;
-  pets = pets.filter(p => p.id !== id); saveData('pets', pets); renderPetList();
+  showConfirm('确定删除吗？', () => {
+    pets = pets.filter(p => p.id !== id); saveData('pets', pets); renderPetList();
+  });
 }
 
 // ===== 技能图鉴 =====
 
 function renderSkillList(): void {
   const container = getEl('skill-list');
+
+  // 初始化系别下拉选项
+  const elFilter = getEl<HTMLSelectElement>('sk-filter-element');
+  if (elFilter && elFilter.options.length <= 1) {
+    ELEMENTS.forEach(e => {
+      const opt = document.createElement('option');
+      opt.value = e.id;
+      opt.textContent = e.name;
+      elFilter.appendChild(opt);
+    });
+    // 恢复之前选中的值
+    if (skillFilterElement) elFilter.value = skillFilterElement;
+  }
+
+  // 同步 UI 控件状态
+  const nameInput = getEl<HTMLInputElement>('sk-filter-name');
+  if (nameInput && nameInput.value !== skillFilterName) nameInput.value = skillFilterName;
+  const catSelect = getEl<HTMLSelectElement>('sk-filter-category');
+  if (catSelect && catSelect.value !== skillFilterCategory) catSelect.value = skillFilterCategory;
+  if (elFilter && elFilter.value !== skillFilterElement) elFilter.value = skillFilterElement;
+
   if (skills.length === 0) {
     container.innerHTML = '<div class="empty">暂无技能数据<br><br>点击"添加技能"开始录入</div>';
+    // 隐藏筛选计数
+    const countEl = getEl('sk-filter-count');
+    if (countEl) countEl.textContent = '';
     return;
   }
-  container.innerHTML = skills.map(s => {
+
+  const filtered = getFilteredSkills();
+
+  // 更新计数
+  const countEl = getEl('sk-filter-count');
+  if (countEl) countEl.textContent = `共 ${filtered.length} / ${skills.length} 个`;
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty">没有匹配的技能<br><br>请调整筛选条件</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(s => {
     const catLabel = s.category === 'physical' ? '物理' : s.category === 'magical' ? '魔法' : s.category === 'defense' ? '防御' : '状态';
     const tagDisplay = s.tags.map(t => SKILL_TAG_LABELS[t] || t);
     const prioStr = s.priority !== 0 ? (s.priority > 0 ? `先手+${s.priority}` : `先手${s.priority}`) : '';
@@ -937,8 +1157,9 @@ function saveSkill(editId: string): void {
 
 function editSkill(id: string): void { showSkillForm(id); }
 function deleteSkill(id: string): void {
-  if (!confirm('确定删除吗？')) return;
-  skills = skills.filter(s => s.id !== id); saveData('skills', skills); renderSkillList();
+  showConfirm('确定删除吗？', () => {
+    skills = skills.filter(s => s.id !== id); saveData('skills', skills); renderSkillList();
+  });
 }
 
 // ===== 自定义性格管理 =====
@@ -986,12 +1207,12 @@ function showNatureManager(): void {
 
 function saveCustomNature(): void {
   const name = getEl<HTMLInputElement>('nc-name').value.trim();
-  if (!name) { alert('请输入性格名称'); return; }
-  if (NATURES[name]) { alert('名称与预设性格冲突，请换一个'); return; }
+  if (!name) { showAlert('请输入性格名称'); return; }
+  if (NATURES[name]) { showAlert('名称与预设性格冲突，请换一个'); return; }
 
   const boost = getEl<HTMLSelectElement>('nc-boost').value as StatKey;
   const nerf = getEl<HTMLSelectElement>('nc-nerf').value as StatKey;
-  if (boost === nerf) { alert('增益和减益不能是同一属性'); return; }
+  if (boost === nerf) { showAlert('增益和减益不能是同一属性'); return; }
 
   customNatures[name] = {
     name,
@@ -1015,25 +1236,196 @@ function saveCustomNature(): void {
 }
 
 function deleteCustomNature(name: string): void {
-  if (!confirm(`确定删除自定义性格「${name}」吗？`)) return;
-  delete customNatures[name];
-  saveData('custom_natures', customNatures);
-  showNatureManager();
-  // 刷新当前页面
-  const currentTab = document.querySelector('.tab-btn.active');
-  if (currentTab) {
-    const tabId = (currentTab as HTMLElement).dataset.tab;
-    if (tabId === 'ability-calc') renderAbilityCalc();
-    if (tabId === 'damage-calc') renderDamageCalc();
-  }
+  showConfirm(`确定删除自定义性格「${name}」吗？`, () => {
+    delete customNatures[name];
+    saveData('custom_natures', customNatures);
+    showNatureManager();
+    // 刷新当前页面
+    const currentTab = document.querySelector('.tab-btn.active');
+    if (currentTab) {
+      const tabId = (currentTab as HTMLElement).dataset.tab;
+      if (tabId === 'ability-calc') renderAbilityCalc();
+      if (tabId === 'damage-calc') renderDamageCalc();
+    }
+  });
 }
 
 // ===== 能力计算器 =====
 
+/** 获取能力计算器筛选后的宠物列表 */
+function getACFilteredPets(): Pet[] {
+  let result = [...pets];
+
+  if (_acFilterName.trim()) {
+    const kw = _acFilterName.trim().toLowerCase();
+    result = result.filter(p => p.name.toLowerCase().includes(kw));
+  }
+
+  if (_acFilterElement) {
+    result = result.filter(p => {
+      if (Array.isArray(p.elements)) {
+        return p.elements.includes(_acFilterElement as ElementId);
+      }
+      return p.elements === _acFilterElement;
+    });
+  }
+
+  result.sort((a, b) => {
+    let va: number, vb: number;
+    if (_acSortKey === 'total') {
+      va = totalBaseStats(a);
+      vb = totalBaseStats(b);
+    } else {
+      va = a.base_stats[_acSortKey as keyof BaseStats] ?? 0;
+      vb = b.base_stats[_acSortKey as keyof BaseStats] ?? 0;
+    }
+    return _acSortDesc ? vb - va : va - vb;
+  });
+
+  return result;
+}
+
+/** 能力计算器搜索宠物：输入时显示下拉建议 */
+function acSearchPet(): void {
+  const input = getEl<HTMLInputElement>('ac-pet-search');
+  const suggestions = getEl('ac-suggestions');
+  if (!input || !suggestions) return;
+
+  const kw = input.value.trim();
+  _acFilterName = kw;
+  const filtered = getACFilteredPets().slice(0, 15);
+  _acSuggestIdx = -1;
+
+  if (!kw || kw.length === 0 || filtered.length === 0) {
+    if (!kw || kw.length === 0) {
+      suggestions.innerHTML = '';
+      suggestions.style.display = 'none';
+    } else {
+      suggestions.innerHTML = '<div class="dc-suggest-empty">无匹配宠物</div>';
+      suggestions.style.display = 'block';
+    }
+    return;
+  }
+
+  suggestions.innerHTML = filtered.map((p, i) => {
+    const els = Array.isArray(p.elements) ? p.elements.map(e => ELEMENTS.find(el => el.id === e)?.name || e).join('/') : '';
+    const total = totalBaseStats(p);
+    return `<div class="dc-suggest-item" data-index="${i}" data-pet-id="${p.id}" onclick="acSelectPet('${p.id}')">
+      <span class="dc-suggest-name">${p.name}</span>
+      <span class="dc-suggest-num">${p.number || ''}</span>
+      <span class="dc-suggest-els">${els}</span>
+      <span class="dc-suggest-num" style="margin-left:auto;">总和${total}</span>
+    </div>`;
+  }).join('');
+  suggestions.style.display = 'block';
+}
+
+/** 能力计算器选中宠物 */
+function acSelectPet(petId: string): void {
+  const pet = pets.find(p => p.id === petId);
+  if (!pet) return;
+
+  getEl<HTMLInputElement>('ac-pet').value = petId;
+  const input = getEl<HTMLInputElement>('ac-pet-search');
+  if (input) input.value = pet.name;
+
+  const selectedDiv = getEl('ac-pet-selected');
+  const els = Array.isArray(pet.elements) ? pet.elements.map(e => ELEMENTS.find(el => el.id === e)?.name || e).join(' / ') : '';
+  if (selectedDiv) {
+    selectedDiv.innerHTML = `<span class="dc-selected-badge">${pet.name} <small>${pet.number || ''} ${els}</small></span><button class="btn-sm btn-danger" onclick="acClearPet()" style="font-size:0.65em;padding:2px 6px;">×</button>`;
+  }
+
+  const suggestions = getEl('ac-suggestions');
+  if (suggestions) { suggestions.innerHTML = ''; suggestions.style.display = 'none'; }
+
+  autoCalcAbility();
+}
+
+/** 能力计算器清除宠物选择 */
+function acClearPet(): void {
+  getEl<HTMLInputElement>('ac-pet').value = '';
+  const input = getEl<HTMLInputElement>('ac-pet-search');
+  if (input) input.value = '';
+  const selectedDiv = getEl('ac-pet-selected');
+  if (selectedDiv) selectedDiv.innerHTML = '';
+  const suggestions = getEl('ac-suggestions');
+  if (suggestions) { suggestions.innerHTML = ''; suggestions.style.display = 'none'; }
+  _acFilterName = '';
+  autoCalcAbility();
+}
+
+/** 能力计算器键盘导航 */
+function acPetKeydown(e: KeyboardEvent): void {
+  const suggestions = getEl('ac-suggestions');
+  const items = suggestions?.querySelectorAll('.dc-suggest-item');
+  if (!items || items.length === 0) return;
+
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    _acSuggestIdx = Math.min(_acSuggestIdx + 1, items.length - 1);
+    items.forEach((item, i) => (item as HTMLElement).classList.toggle('dc-suggest-active', i === _acSuggestIdx));
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    _acSuggestIdx = Math.max(_acSuggestIdx - 1, 0);
+    items.forEach((item, i) => (item as HTMLElement).classList.toggle('dc-suggest-active', i === _acSuggestIdx));
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    const idx = _acSuggestIdx;
+    if (idx >= 0 && idx < items.length) {
+      const petId = (items[idx] as HTMLElement).dataset.petId!;
+      acSelectPet(petId);
+    }
+  } else if (e.key === 'Escape') {
+    if (suggestions) suggestions.style.display = 'none';
+  }
+}
+
+/** 能力计算器点击外部关闭下拉 */
+function acPetBlur(): void {
+  setTimeout(() => {
+    const suggestions = getEl('ac-suggestions');
+    if (suggestions) suggestions.style.display = 'none';
+  }, 150);
+}
+
+/** 能力计算器筛选条件变更时重新搜索 */
+function acUpdateFilter(): void {
+  const elSelect = getEl<HTMLSelectElement>('ac-filter-element');
+  const sortSelect = getEl<HTMLSelectElement>('ac-filter-sort');
+  const orderBtn = getEl('ac-filter-order');
+
+  if (elSelect) _acFilterElement = elSelect.value;
+  if (sortSelect) _acSortKey = sortSelect.value;
+  if (orderBtn) orderBtn.textContent = _acSortDesc ? '↓ 降序' : '↑ 升序';
+
+  // 重新搜索
+  acSearchPet();
+}
+
+/** 点击排序按钮切换升降序 */
+function acToggleSortOrder(): void {
+  _acSortDesc = !_acSortDesc;
+  const orderBtn = getEl('ac-filter-order');
+  if (orderBtn) orderBtn.textContent = _acSortDesc ? '↓ 降序' : '↑ 升序';
+  acSearchPet();
+}
+
 function renderAbilityCalc(): void {
   try {
-    const petOptions = pets.map(p => `<option value="${p.id}">${p.name} (${p.number})</option>`).join('');
     const statOptions = Object.entries(STAT_LABELS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+
+    // 构建系别筛选选项
+    const elementFilterOptions = ELEMENTS.map(e => `<option value="${e.id}"${_acFilterElement === e.id ? ' selected' : ''}>${e.name}</option>`).join('');
+    const sortOptions = [
+      { k: 'total', v: '种族值和' },
+      { k: 'hp', v: 'HP' },
+      { k: 'attack', v: '攻击' },
+      { k: 'defense', v: '防御' },
+      { k: 'magic_attack', v: '魔攻' },
+      { k: 'magic_defense', v: '魔防' },
+      { k: 'speed', v: '速度' },
+    ].map(({ k, v }) => `<option value="${k}"${_acSortKey === k ? ' selected' : ''}>${v}</option>`).join('');
+    const orderLabel = _acSortDesc ? '↓ 降序' : '↑ 升序';
 
     getEl('ability-calc-content').innerHTML = `
     <div class="calc-panel">
@@ -1042,7 +1434,29 @@ function renderAbilityCalc(): void {
         <button class="btn-sm btn-secondary" onclick="showNatureManager()">管理性格</button>
       </div>
       <div class="form-grid">
-        <label>选择宠物<select id="ac-pet">${petOptions}</select></label>
+        <div class="ac-pet-picker">
+          <label>选择宠物</label>
+          <input type="text" id="ac-pet-search" placeholder="输入宠物名搜索..." autocomplete="off"
+            oninput="acSearchPet()" onkeydown="acPetKeydown(event)" onblur="acPetBlur()">
+          <div class="dc-suggestions" id="ac-suggestions"></div>
+          <input type="hidden" id="ac-pet" value="">
+          <div id="ac-pet-selected" class="dc-pet-selected"></div>
+        </div>
+        <div>
+          <label style="display:block;font-size:0.8em;color:var(--text-secondary);margin-bottom:4px;">筛选条件</label>
+          <div class="ac-filter-bar">
+            <select id="ac-filter-element" onchange="acUpdateFilter()">
+              <option value="">全部系别</option>
+              ${elementFilterOptions}
+            </select>
+            <select id="ac-filter-sort" onchange="acUpdateFilter()">
+              ${sortOptions}
+            </select>
+            <button id="ac-filter-order" class="btn-sm btn-secondary" onclick="acToggleSortOrder()">${orderLabel}</button>
+          </div>
+        </div>
+      </div>
+      <div class="form-grid">
         <label>等级<input type="number" id="ac-level" value="60" min="1" max="100"></label>
         <label>性格<select id="ac-nature">${natureOptions()}</select></label>
       </div>
@@ -1057,7 +1471,6 @@ function renderAbilityCalc(): void {
     </div>`;
 
     // 实时计算监听器
-    getEl('ac-pet').addEventListener('change', autoCalcAbility);
     getEl('ac-level').addEventListener('input', autoCalcAbility);
     getEl('ac-nature').addEventListener('change', autoCalcAbility);
     document.querySelector('#ac-talent-area')?.addEventListener('input', autoCalcAbility);
@@ -1070,7 +1483,7 @@ function renderAbilityCalc(): void {
 
 function addTalentRow(): void {
   const area = getEl('ac-talent-area');
-  if (area.children.length >= 3) { alert('最多3项天分'); return; }
+  if (area.children.length >= 3) { showAlert('最多3项天分'); return; }
   const defaultStats = ['hp', 'attack', 'defense'];
   const defaultStat = defaultStats[area.children.length] || 'hp';
   const statOptions = Object.entries(STAT_LABELS).map(([k, v]) => `<option value="${k}"${k === defaultStat ? ' selected' : ''}>${v}</option>`).join('');
@@ -1101,7 +1514,7 @@ function calcAbility(silent?: boolean): void {
   const petId = getEl<HTMLSelectElement>('ac-pet')?.value;
   const pet = pets.find(p => p.id === petId);
   if (!pet) {
-    if (!silent) alert('请选择宠物');
+    if (!silent) showAlert('请选择宠物');
     return;
   }
   const level = +getEl<HTMLInputElement>('ac-level').value;
@@ -1138,11 +1551,26 @@ type DCPetConfigStore = Record<string, DCPetSavedConfig>;
 // 伤害计算器中的队伍选择状态 (-1 表示不使用队伍)
 let _dcTeamIndex: Record<string, number> = { atk: -1, def: -1 };
 
+// 伤害计算器技能筛选状态（每侧独立）
+let _dcSkillFilterName: Record<string, string> = { atk: '', def: '' };
+let _dcSkillFilterCategory: Record<string, string> = { atk: '', def: '' };
+let _dcSkillFilterElement: Record<string, string> = { atk: '', def: '' };
+
+// 伤害计算器最近使用宠物 (FIFO, max 5 per side)
+let _dcRecentPets: Record<string, string[]> = { atk: [], def: [] };
+
 function loadDCPetConfigs(): DCPetConfigStore {
   return loadData<DCPetConfigStore>('dc_pet_configs', {});
 }
 function saveDCPetConfigs(store: DCPetConfigStore): void {
   saveData('dc_pet_configs', store);
+}
+
+function loadDCRecentPets(): void {
+  _dcRecentPets = loadData<Record<string, string[]>>('dc_recent_pets', { atk: [], def: [] });
+}
+function saveDCRecentPets(): void {
+  saveData('dc_recent_pets', _dcRecentPets);
 }
 
 /** 保存单侧当前的 性格+天分 到 localStorage */
@@ -1201,6 +1629,13 @@ function setDCTalentRows(side: 'atk' | 'def', talent: TalentConfig): void {
 }
 
 // ===== 宠物搜索选择器 =====
+
+// 能力计算器筛选状态
+let _acFilterName: string = '';
+let _acFilterElement: string = '';
+let _acSortKey: string = 'total';
+let _acSortDesc: boolean = true;
+let _acSuggestIdx: number = -1;
 
 /** 当前高亮的候选项索引（用于键盘导航） */
 let _dcSuggestIdx: Record<string, number> = {};
@@ -1261,6 +1696,9 @@ function dcSelectPet(side: 'atk' | 'def', petId: string): void {
   // 恢复已保存配置
   restoreSideConfig(side, petId);
 
+  // 添加到最近使用
+  dcAddRecentPet(side, petId);
+
   // 更新技能下拉（非队伍模式：显示全部技能）
   updateDCSkillSelect(side);
 
@@ -1282,7 +1720,53 @@ function dcClearPet(side: 'atk' | 'def'): void {
   getEl(`dc-${side}-pet-selected`).innerHTML = '';
   // 重置技能下拉
   updateDCSkillSelect(side);
+  // 刷新最近宠物显示
+  refreshDCRecentPets(side);
   autoUpdateDC();
+}
+
+/** 添加最近使用的宠物 (FIFO, max 5) */
+function dcAddRecentPet(side: 'atk' | 'def', petId: string): void {
+  if (!petId) return;
+  // 去重
+  _dcRecentPets[side] = _dcRecentPets[side].filter(id => id !== petId);
+  // 加到最前
+  _dcRecentPets[side].unshift(petId);
+  // 限制5个
+  if (_dcRecentPets[side].length > 5) _dcRecentPets[side] = _dcRecentPets[side].slice(0, 5);
+  saveDCRecentPets();
+  refreshDCRecentPets(side);
+}
+
+/** 移除单个最近宠物 */
+function dcRemoveRecentPet(side: 'atk' | 'def', petId: string): void {
+  _dcRecentPets[side] = _dcRecentPets[side].filter(id => id !== petId);
+  saveDCRecentPets();
+  refreshDCRecentPets(side);
+}
+
+/** 刷新最近宠物显示 */
+function refreshDCRecentPets(side: 'atk' | 'def'): void {
+  const area = getEl(`dc-${side}-recent`);
+  if (!area) return;
+  area.innerHTML = renderDCRecentPets(side);
+}
+
+/** 渲染最近宠物 chips */
+function renderDCRecentPets(side: 'atk' | 'def'): string {
+  const recentIds = _dcRecentPets[side] || [];
+  const existingPets = recentIds.map(id => pets.find(p => p.id === id)).filter(Boolean) as Pet[];
+  if (existingPets.length === 0) return '';
+  return `<div class="dc-recent-pets">
+    <span class="dc-recent-label">最近:</span>
+    ${existingPets.map(p => {
+      const els = Array.isArray(p.elements) ? p.elements.map(e => ELEMENTS.find(el => el.id === e)?.name || e).join('/') : '';
+      return `<span class="dc-recent-chip" onclick="dcSelectPet('${side}', '${p.id}')" title="${p.name} ${els}">
+        ${p.name}<small>${els}</small>
+      </span>
+      <span class="dc-recent-remove" onclick="event.stopPropagation();dcRemoveRecentPet('${side}','${p.id}')" title="移除">×</span>`;
+    }).join('')}
+  </div>`;
 }
 
 /** 键盘导航 */
@@ -1334,6 +1818,7 @@ function renderDCPetPickerContent(side: 'atk' | 'def'): string {
   const hasTeam = teamIdx >= 0 && teamIdx < teams.length;
   const teamPets = hasTeam ? teams[teamIdx].pets.filter(s => s !== null) : [];
 
+  let html = '';
   if (hasTeam && teamPets.length > 0) {
     // 队伍模式：下拉选择框
     const opts = teamPets.map(s => {
@@ -1341,16 +1826,19 @@ function renderDCPetPickerContent(side: 'atk' | 'def'): string {
       const label = p ? `${p.name} (${p.number || ''})` : '未知宠物';
       return `<option value="${s!.pet_id}">${label}</option>`;
     }).join('');
-    return `<select id="dc-${side}-pet-search" onchange="dcSelectTeamPet('${side}', this.value)" style="width:100%">
+    html = `<select id="dc-${side}-pet-search" onchange="dcSelectTeamPet('${side}', this.value)" style="width:100%">
       <option value="">-- 选择队伍中的宠物 --</option>
       ${opts}
     </select>`;
   } else {
     // 模糊搜索模式
-    return `<input type="text" id="dc-${side}-pet-search" placeholder="输入宠物名搜索..." autocomplete="off"
+    html = `<input type="text" id="dc-${side}-pet-search" placeholder="输入宠物名搜索..." autocomplete="off"
       oninput="dcSearchPet('${side}')" onkeydown="dcPetKeydown('${side}', event)" onblur="dcPetBlur('${side}')">
     <div class="dc-suggestions" id="dc-${side}-suggestions"></div>`;
   }
+  // 最近使用的宠物（两侧模式共用）
+  html += `<div id="dc-${side}-recent">${renderDCRecentPets(side)}</div>`;
+  return html;
 }
 
 /** 选择队伍 */
@@ -1392,6 +1880,9 @@ function dcSelectTeamPet(side: 'atk' | 'def', petId: string): void {
 
   // 从队伍配置恢复 性格+天分+愿力
   restoreConfigFromTeam(side, petId);
+
+  // 添加到最近使用
+  dcAddRecentPet(side, petId);
 
   // 更新技能下拉：只显示队伍中配置的技能
   updateDCSkillSelect(side);
@@ -1436,37 +1927,42 @@ function renderDCTeamInfo(side: 'atk' | 'def'): string {
   return `<div style="font-size:0.7em;color:var(--accent2);margin-top:6px;text-align:center">📋 ${team.name}</div>`;
 }
 
-/** 获取某侧对应的技能下拉选项 */
+/** 获取某侧对应的技能下拉选项（含技能筛选） */
 function getDCSkillOptions(side: 'atk' | 'def'): string {
   const teamIdx = _dcTeamIndex[side];
   const hasTeam = teamIdx >= 0 && teamIdx < teams.length;
+
+  // 第一步：获取候选技能列表
+  let candidates: Skill[];
   if (!hasTeam) {
     // 不使用队伍：显示所有技能
-    return skills.map(s => `<option value="${s.id}">${s.name} [${ELEMENTS.find(e => e.id === s.type)?.name}]</option>`).join('');
+    candidates = [...skills];
+  } else {
+    // 使用队伍：获取该侧已选宠物的队伍技能
+    const petId = getEl<HTMLInputElement>(`dc-${side}-pet`)?.value;
+    if (!petId) return '<option value="">-- 请先选择队伍宠物 --</option>';
+    const team = teams[teamIdx];
+    const slot = team.pets.find(s => s && s.pet_id === petId);
+    if (!slot || !slot.skills) return '<option value="">-- 该宠物未配置技能 --</option>';
+    const teamSkillIds = slot.skills.filter(Boolean);
+    if (teamSkillIds.length === 0) return '<option value="">-- 该宠物未配置技能 --</option>';
+    candidates = teamSkillIds.map(sid => getSkillById(sid)).filter(Boolean) as Skill[];
   }
 
-  // 使用队伍：获取该侧已选宠物的队伍技能
-  const petId = getEl<HTMLInputElement>(`dc-${side}-pet`)?.value;
-  if (!petId) {
-    return '<option value="">-- 请先选择队伍宠物 --</option>';
-  }
+  // 第二步：应用技能筛选（类别 + 属性 + 名称模糊）
+  const filterName = (_dcSkillFilterName[side] || '').trim().toLowerCase();
+  const filterCategory = _dcSkillFilterCategory[side] || '';
+  const filterElement = _dcSkillFilterElement[side] || '';
 
-  const team = teams[teamIdx];
-  const slot = team.pets.find(s => s && s.pet_id === petId);
-  if (!slot || !slot.skills) {
-    return '<option value="">-- 该宠物未配置技能 --</option>';
-  }
+  if (filterName) candidates = candidates.filter(s => s.name.toLowerCase().includes(filterName));
+  if (filterCategory) candidates = candidates.filter(s => s.category === filterCategory);
+  if (filterElement) candidates = candidates.filter(s => s.type === filterElement);
 
-  const teamSkillIds = slot.skills.filter(Boolean);
-  if (teamSkillIds.length === 0) {
-    return '<option value="">-- 该宠物未配置技能 --</option>';
-  }
+  if (candidates.length === 0) return '<option value="">-- 无匹配技能 --</option>';
 
-  return teamSkillIds.map(sid => {
-    const sk = getSkillById(sid);
-    if (!sk) return '';
-    return `<option value="${sk.id}">${sk.name} [${ELEMENTS.find(e => e.id === sk.type)?.name}] ${sk.base_power}威</option>`;
-  }).join('');
+  return candidates.map(s =>
+    `<option value="${s.id}">${s.name} [${ELEMENTS.find(e => e.id === s.type)?.name}] ${s.base_power}威</option>`
+  ).join('');
 }
 
 /** 动态更新某侧对应的技能下拉框 */
@@ -1483,6 +1979,9 @@ function updateDCSkillSelect(side: 'atk' | 'def'): void {
 }
 
 function renderDamageCalc(): void {
+  // 加载最近使用宠物
+  loadDCRecentPets();
+
   const allSkillOptions = skills.map(s => `<option value="${s.id}">${s.name} [${ELEMENTS.find(e => e.id === s.type)?.name}]</option>`).join('');
   const statOptions = Object.entries(STAT_LABELS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
 
@@ -1584,6 +2083,22 @@ function renderDamageCalc(): void {
       <!-- 攻击方技能 -->
       <div class="dc-column">
         <h4>攻击方技能</h4>
+        <div class="dc-skill-filter">
+          <input type="text" id="dc-atk-skill-filter-name" placeholder="搜索技能..." style="width:100%;padding:3px 6px;font-size:0.75em;margin-bottom:3px;background:var(--bg);border:1px solid var(--border);border-radius:4px;color:var(--text);">
+          <div style="display:flex;gap:3px;margin-bottom:4px;">
+            <select id="dc-atk-skill-filter-cat" style="flex:1;padding:2px;font-size:0.7em;background:var(--bg);border:1px solid var(--border);border-radius:4px;color:var(--text);">
+              <option value="">全部类型</option>
+              <option value="physical">物理</option>
+              <option value="magical">魔法</option>
+              <option value="defense">防御</option>
+              <option value="status">状态</option>
+            </select>
+            <select id="dc-atk-skill-filter-el" style="flex:1;padding:2px;font-size:0.7em;background:var(--bg);border:1px solid var(--border);border-radius:4px;color:var(--text);">
+              <option value="">全部属性</option>
+              ${ELEMENTS.map(e => `<option value="${e.id}">${e.name}</option>`).join('')}
+            </select>
+          </div>
+        </div>
         <label>选择技能<select id="dc-skill">${getDCSkillOptions('atk')}</select></label>
         <label>连击数<input type="number" id="dc-combo" value="1" min="1" max="10" style="width:70px;"></label>
         <div class="dc-skill-info" id="dc-atk-skill-info">
@@ -1604,6 +2119,22 @@ function renderDamageCalc(): void {
       <!-- 防御方技能 -->
       <div class="dc-column">
         <h4>防御方技能（参考）</h4>
+        <div class="dc-skill-filter">
+          <input type="text" id="dc-def-skill-filter-name" placeholder="搜索技能..." style="width:100%;padding:3px 6px;font-size:0.75em;margin-bottom:3px;background:var(--bg);border:1px solid var(--border);border-radius:4px;color:var(--text);">
+          <div style="display:flex;gap:3px;margin-bottom:4px;">
+            <select id="dc-def-skill-filter-cat" style="flex:1;padding:2px;font-size:0.7em;background:var(--bg);border:1px solid var(--border);border-radius:4px;color:var(--text);">
+              <option value="">全部类型</option>
+              <option value="physical">物理</option>
+              <option value="magical">魔法</option>
+              <option value="defense">防御</option>
+              <option value="status">状态</option>
+            </select>
+            <select id="dc-def-skill-filter-el" style="flex:1;padding:2px;font-size:0.7em;background:var(--bg);border:1px solid var(--border);border-radius:4px;color:var(--text);">
+              <option value="">全部属性</option>
+              ${ELEMENTS.map(e => `<option value="${e.id}">${e.name}</option>`).join('')}
+            </select>
+          </div>
+        </div>
         <label>选择技能<select id="dc-def-skill">${getDCSkillOptions('def')}</select></label>
         <div class="dc-skill-info" id="dc-def-skill-info">
           <div class="stat-mini">选择技能后显示详情（用于应对判断）</div>
@@ -1616,6 +2147,21 @@ function renderDamageCalc(): void {
   bindDCRealtimeEvents();
 
   // 如果已有宠物，自动更新能力值
+  autoUpdateDC();
+}
+
+/** 伤害计算器技能筛选条件变更 */
+function onDCSkillFilterChange(side: 'atk' | 'def'): void {
+  const nameInput = getEl<HTMLInputElement>(`dc-${side}-skill-filter-name`);
+  const catSelect = getEl<HTMLSelectElement>(`dc-${side}-skill-filter-cat`);
+  const elSelect = getEl<HTMLSelectElement>(`dc-${side}-skill-filter-el`);
+
+  _dcSkillFilterName[side] = nameInput?.value || '';
+  _dcSkillFilterCategory[side] = catSelect?.value || '';
+  _dcSkillFilterElement[side] = elSelect?.value || '';
+
+  updateDCSkillSelect(side);
+  updateSkillInfo(side);
   autoUpdateDC();
 }
 
@@ -1645,6 +2191,16 @@ function bindDCRealtimeEvents(): void {
       area.addEventListener('change', handler);
     }
   });
+
+  // 技能筛选事件
+  for (const side of ['atk', 'def'] as const) {
+    const nameFilter = getEl<HTMLInputElement>(`dc-${side}-skill-filter-name`);
+    const catFilter = getEl<HTMLSelectElement>(`dc-${side}-skill-filter-cat`);
+    const elFilter = getEl<HTMLSelectElement>(`dc-${side}-skill-filter-el`);
+    nameFilter?.addEventListener('input', () => onDCSkillFilterChange(side));
+    catFilter?.addEventListener('change', () => onDCSkillFilterChange(side));
+    elFilter?.addEventListener('change', () => onDCSkillFilterChange(side));
+  }
 
   // 初始更新技能信息
   updateSkillInfo('atk');
@@ -1745,7 +2301,7 @@ function updateSkillInfo(side: 'atk' | 'def'): void {
 function addDCTalentRow(side: 'atk' | 'def'): void {
   const areaId = side === 'atk' ? 'dc-atk-talent-area' : 'dc-def-talent-area';
   const area = getEl(areaId);
-  if (area.children.length >= 3) { alert('最多3项天分'); return; }
+  if (area.children.length >= 3) { showAlert('最多3项天分'); return; }
   const defaultStats = ['hp', 'attack', 'defense'];
   const defaultStat = defaultStats[area.children.length] || 'hp';
   const statOptions = Object.entries(STAT_LABELS).map(([k, v]) => `<option value="${k}"${k === defaultStat ? ' selected' : ''}>${v}</option>`).join('');
@@ -1779,8 +2335,8 @@ function calcDamageUI(): void {
   const atkPet = pets.find(p => p.id === atkPetId);
   const defPet = pets.find(p => p.id === defPetId);
   const skill = skills.find(s => s.id === getEl<HTMLSelectElement>('dc-skill').value);
-  if (!atkPet || !defPet || !skill) { alert('请完整选择攻击方宠物、防御方宠物和技能'); return; }
-  if (skill.category === 'status' || skill.category === 'defense') { alert('状态/防御技能不造成直接伤害'); return; }
+  if (!atkPet || !defPet || !skill) { showAlert('请完整选择攻击方宠物、防御方宠物和技能'); return; }
+  if (skill.category === 'status' || skill.category === 'defense') { showAlert('状态/防御技能不造成直接伤害'); return; }
 
   // 保存双方配置
   saveSideConfig('atk');
@@ -1812,7 +2368,7 @@ function calcDamageUI(): void {
   const defElements = Array.isArray(defPet.elements) ? defPet.elements : [defPet.elements];
   const atkElements = Array.isArray(atkPet.elements) ? atkPet.elements : [atkPet.elements];
 
-  const effectiveBase = Math.floor(skill.base_power * counterMult);
+  const effectiveBase = skill.base_power * counterMult;
   const stab = getSTAB(atkElements, skill.type);
   const typeMod = getTypeMultiplier(skill.type, defElements);
   const displayPower = calcDisplayPower(skill, counterMult, atkElements, defElements, fixedBoost, powerMult, powerLevel);
@@ -1938,10 +2494,11 @@ function renderTeamList(): void {
 
 /** 重置单个队伍 */
 function resetTeam(index: number): void {
-  if (!confirm(`确定要重置「${teams[index].name}」吗？此操作不可撤销。`)) return;
-  teams[index] = { id: uid('team'), name: `队伍 ${index + 1}`, pets: Array(6).fill(null), is_battle_ready: false };
-  saveTeams();
-  renderTeamList();
+  showConfirm(`确定要重置「${teams[index].name}」吗？此操作不可撤销。`, () => {
+    teams[index] = { id: uid('team'), name: `队伍 ${index + 1}`, pets: Array(6).fill(null), is_battle_ready: false };
+    saveTeams();
+    renderTeamList();
+  });
 }
 
 /** 开始编辑队伍名称 */
@@ -2118,6 +2675,22 @@ function getTeamFilteredPets(): Pet[] {
   return result;
 }
 
+/** 获取队伍编辑器中筛选后的技能 */
+function getTeamFilteredSkills(): Skill[] {
+  let result = [...skills];
+  if (teSkillFilterName.trim()) {
+    const kw = teSkillFilterName.trim().toLowerCase();
+    result = result.filter(s => s.name.toLowerCase().includes(kw));
+  }
+  if (teSkillFilterCategory) {
+    result = result.filter(s => s.category === teSkillFilterCategory);
+  }
+  if (teSkillFilterElement) {
+    result = result.filter(s => s.type === teSkillFilterElement);
+  }
+  return result;
+}
+
 function renderTeamSearchResults(): string {
   const filtered = getTeamFilteredPets();
   if (filtered.length === 0) return '<div class="empty" style="padding:20px">没有匹配的宠物</div>';
@@ -2138,6 +2711,34 @@ function renderTeamSearchResults(): string {
 function renderTeamSearch(): void {
   const container = getEl('te-search-results');
   if (container) container.innerHTML = renderTeamSearchResults();
+}
+
+/** 仅更新4个技能下拉框的选项（避免整面板重渲染导致输入框失焦） */
+function updateTeamSkillSelects(): void {
+  const filtered = getTeamFilteredSkills();
+  for (let i = 0; i < 4; i++) {
+    const sel = getEl<HTMLSelectElement>(`te-skill-${i}`);
+    if (!sel) continue;
+    const currentVal = sel.value;
+    sel.innerHTML = (filtered.length === 0 ? '<option value="">-- 无匹配技能 --</option>' : '<option value="">-- 选择技能 --</option>') +
+      filtered.map(s => `<option value="${s.id}">${s.name} [${ELEMENTS.find(e => e.id === s.type)?.name || s.type}] ${s.base_power}威</option>`).join('');
+    if (currentVal && sel.querySelector(`option[value="${currentVal}"]`)) {
+      sel.value = currentVal;
+    }
+  }
+}
+
+/** 技能筛选条件变更（队伍编辑器） */
+function onTeamSkillFilterChange(): void {
+  const nameInput = getEl<HTMLInputElement>('te-skill-filter-name');
+  const catSelect = getEl<HTMLSelectElement>('te-skill-filter-cat');
+  const elSelect = getEl<HTMLSelectElement>('te-skill-filter-el');
+
+  if (nameInput) teSkillFilterName = nameInput.value;
+  if (catSelect) teSkillFilterCategory = catSelect.value;
+  if (elSelect) teSkillFilterElement = elSelect.value;
+
+  updateTeamSkillSelects();
 }
 
 /** 渲染右侧配置面板 */
@@ -2253,14 +2854,36 @@ function renderTeamConfigHTML(): string {
     </div>`;
 
     // 技能选择（4个槽位）
+    const filteredSkills = getTeamFilteredSkills();
+    const skillOpts = filteredSkills.map(s => `<option value="${s.id}">${s.name} [${ELEMENTS.find(e => e.id === s.type)?.name || s.type}] ${s.base_power}威</option>`).join('');
+    const noSkillOpt = filteredSkills.length === 0 ? '<option value="">-- 无匹配技能 --</option>' : '<option value="">-- 选择技能 --</option>';
+
     html += `<div class="config-section">
-      <h4>携带技能（最多4个）</h4>`;
+      <h4>携带技能（最多4个）</h4>
+      <div class="te-skill-filter">
+        <input type="text" id="te-skill-filter-name" placeholder="搜索技能..." value="${teSkillFilterName.replace(/"/g, '&quot;')}"
+          style="width:100%;padding:3px 6px;font-size:0.75em;margin-bottom:4px;background:var(--bg);border:1px solid var(--border);border-radius:4px;color:var(--text);">
+        <div style="display:flex;gap:4px;margin-bottom:6px;">
+          <select id="te-skill-filter-cat" style="flex:1;padding:3px;font-size:0.72em;background:var(--bg);border:1px solid var(--border);border-radius:4px;color:var(--text);">
+            <option value="">全部类型</option>
+            <option value="physical"${teSkillFilterCategory === 'physical' ? ' selected' : ''}>物理</option>
+            <option value="magical"${teSkillFilterCategory === 'magical' ? ' selected' : ''}>魔法</option>
+            <option value="defense"${teSkillFilterCategory === 'defense' ? ' selected' : ''}>防御</option>
+            <option value="status"${teSkillFilterCategory === 'status' ? ' selected' : ''}>状态</option>
+          </select>
+          <select id="te-skill-filter-el" style="flex:1;padding:3px;font-size:0.72em;background:var(--bg);border:1px solid var(--border);border-radius:4px;color:var(--text);">
+            <option value="">全部属性</option>
+            ${ELEMENTS.map(e => `<option value="${e.id}"${teSkillFilterElement === e.id ? ' selected' : ''}>${e.name}</option>`).join('')}
+          </select>
+        </div>
+      </div>`;
     for (let i = 0; i < 4; i++) {
+      const slotOpts = filteredSkills.map(s => `<option value="${s.id}"${config.skills[i] === s.id ? ' selected' : ''}>${s.name} [${ELEMENTS.find(e => e.id === s.type)?.name || s.type}] ${s.base_power}威</option>`).join('');
       html += `<div class="skill-slot-row">
         <span style="font-size:0.75em;color:var(--text-muted);width:20px">${i + 1}.</span>
         <select id="te-skill-${i}" onchange="teOnConfigChange()">
-          <option value="">-- 选择技能 --</option>
-          ${skills.map(s => `<option value="${s.id}"${config.skills[i] === s.id ? ' selected' : ''}>${s.name} [${ELEMENTS.find(e => e.id === s.type)?.name || s.type}] ${s.base_power}威</option>`).join('')}
+          ${noSkillOpt}
+          ${slotOpts}
         </select>
       </div>`;
     }
@@ -2269,10 +2892,10 @@ function renderTeamConfigHTML(): string {
     // 按钮
     if (isAdding) {
       html += `<div class="form-error" id="te-config-error" style="display:none"></div>`;
-      html += `<button class="btn btn-add-slot" onclick="teAddPetToTeam()">➕ 添加到队伍</button>`;
+      html += `<button class="btn btn-add-slot" onclick="teSavePetConfig()">➕ 添加到队伍</button>`;
     } else if (teSelectedSlot !== null) {
       html += `<div class="form-error" id="te-config-error" style="display:none"></div>`;
-      html += `<button class="btn btn-add-slot" onclick="teSaveSlotConfig()">💾 保存槽位配置</button>`;
+      html += `<button class="btn btn-add-slot" onclick="teSavePetConfig()">💾 保存宠物配置</button>`;
     }
   } else {
     // 只读模式：提示已在队伍中
@@ -2374,14 +2997,15 @@ function teDeleteSlot(slotIdx: number): void {
   const slot = teWorkingTeam.pets[slotIdx];
   if (!slot) return;
   const pet = getPetById(slot.pet_id);
-  if (!confirm(`确定从队伍中移除「${pet?.name || '?'}」吗？`)) return;
-  teSaveCurrentEdits();
-  teWorkingTeam.pets[slotIdx] = null;
-  if (teSelectedSlot === slotIdx) {
-    teSelectedSlot = null;
-    teTempConfig = null;
-  }
-  refreshTeamEditor();
+  showConfirm(`确定从队伍中移除「${pet?.name || '?'}」吗？`, () => {
+    teSaveCurrentEdits();
+    teWorkingTeam!.pets[slotIdx] = null;
+    if (teSelectedSlot === slotIdx) {
+      teSelectedSlot = null;
+      teTempConfig = null;
+    }
+    refreshTeamEditor();
+  });
 }
 
 /** 从搜索列表点击宠物 */
@@ -2445,44 +3069,36 @@ function teRemoveTalent(stat: string): void {
   refreshTeamEditor();
 }
 
-/** 将搜索选中的宠物添加到队伍 */
-function teAddPetToTeam(): void {
-  if (!teWorkingTeam || !teSelectedPetId || !teTempConfig) return;
-
-  // 再次验证不在队伍中
-  if (teWorkingTeam.pets.some(s => s && s.pet_id === teSelectedPetId)) {
-    showTEConfigError('该宠物已在队伍中');
-    return;
-  }
-
-  // 收集最新配置
-  const config = teCollectConfig();
-  if (!config) return;
-
-  // 找第一个空槽位
-  const emptyIdx = teWorkingTeam.pets.findIndex(s => s === null);
-  if (emptyIdx < 0) {
-    showTEConfigError('队伍已满（6个位置），请先删除一个');
-    return;
-  }
-
-  teWorkingTeam.pets[emptyIdx] = config;
-  teSelectedPetId = null;
-  teSelectedSlot = emptyIdx;
-  teTempConfig = JSON.parse(JSON.stringify(config));
-  refreshTeamEditor();
-}
-
-/** 保存当前槽位的配置 */
-function teSaveSlotConfig(): void {
-  if (!teWorkingTeam || teSelectedSlot === null || !teTempConfig) return;
+/** 保存宠物配置：编辑已有槽位则更新，从搜索添加则放入空槽位 */
+function teSavePetConfig(): void {
+  if (!teWorkingTeam || !teTempConfig) return;
 
   const config = teCollectConfig();
   if (!config) return;
   if (!config.pet_id) return;
 
-  teWorkingTeam.pets[teSelectedSlot] = config;
-  refreshTeamEditor();
+  if (teSelectedSlot !== null) {
+    // 编辑已有槽位
+    teWorkingTeam.pets[teSelectedSlot] = config;
+    teTempConfig = JSON.parse(JSON.stringify(config));
+    refreshTeamEditor();
+  } else if (teSelectedPetId) {
+    // 从搜索列表添加新宠物
+    if (teWorkingTeam.pets.some(s => s && s.pet_id === config.pet_id)) {
+      showTEConfigError('该宠物已在队伍中');
+      return;
+    }
+    const emptyIdx = teWorkingTeam.pets.findIndex(s => s === null);
+    if (emptyIdx < 0) {
+      showTEConfigError('队伍已满（6个位置），请先删除一个');
+      return;
+    }
+    teWorkingTeam.pets[emptyIdx] = config;
+    teSelectedPetId = null;
+    teSelectedSlot = emptyIdx;
+    teTempConfig = JSON.parse(JSON.stringify(config));
+    refreshTeamEditor();
+  }
 }
 
 function showTEConfigError(msg: string): void {
@@ -2510,6 +3126,20 @@ function refreshTeamEditor(): void {
   // 更新右侧面板
   const configEl = getEl('te-config-panel');
   if (configEl) configEl.innerHTML = renderTeamConfigHTML();
+  // 绑定技能筛选事件（每次重渲染后重新绑定）
+  bindTeamSkillFilterEvents();
+}
+
+/** 绑定队伍编辑器技能筛选栏事件 */
+function bindTeamSkillFilterEvents(): void {
+  const nameInput = getEl<HTMLInputElement>('te-skill-filter-name');
+  const catSelect = getEl<HTMLSelectElement>('te-skill-filter-cat');
+  const elSelect = getEl<HTMLSelectElement>('te-skill-filter-el');
+
+  // 移除旧事件避免重复：用新元素替换（innerHTML 后元素已是新的）
+  nameInput?.addEventListener('input', onTeamSkillFilterChange);
+  catSelect?.addEventListener('change', onTeamSkillFilterChange);
+  elSelect?.addEventListener('change', onTeamSkillFilterChange);
 }
 
 /** 导航：上一个队伍 */
@@ -2517,7 +3147,15 @@ function teNavUp(): void {
   teSaveCurrentEdits();
   // 检查是否有更改
   if (teWorkingTeam && JSON.stringify(teWorkingTeam.pets) !== JSON.stringify(teams[teCurrentIndex].pets)) {
-    if (!confirm('当前队伍有未保存的修改，确定切换吗？')) return;
+    showConfirm('当前队伍有未保存的修改，确定切换吗？', () => {
+      teCurrentIndex = (teCurrentIndex - 1 + MAX_TEAMS) % MAX_TEAMS;
+      teWorkingTeam = JSON.parse(JSON.stringify(teams[teCurrentIndex]));
+      teSelectedSlot = null;
+      teSelectedPetId = null;
+      teTempConfig = null;
+      renderTeamEditor();
+    });
+    return;
   }
   teCurrentIndex = (teCurrentIndex - 1 + MAX_TEAMS) % MAX_TEAMS;
   teWorkingTeam = JSON.parse(JSON.stringify(teams[teCurrentIndex]));
@@ -2531,7 +3169,15 @@ function teNavUp(): void {
 function teNavDown(): void {
   teSaveCurrentEdits();
   if (teWorkingTeam && JSON.stringify(teWorkingTeam.pets) !== JSON.stringify(teams[teCurrentIndex].pets)) {
-    if (!confirm('当前队伍有未保存的修改，确定切换吗？')) return;
+    showConfirm('当前队伍有未保存的修改，确定切换吗？', () => {
+      teCurrentIndex = (teCurrentIndex + 1) % MAX_TEAMS;
+      teWorkingTeam = JSON.parse(JSON.stringify(teams[teCurrentIndex]));
+      teSelectedSlot = null;
+      teSelectedPetId = null;
+      teTempConfig = null;
+      renderTeamEditor();
+    });
+    return;
   }
   teCurrentIndex = (teCurrentIndex + 1) % MAX_TEAMS;
   teWorkingTeam = JSON.parse(JSON.stringify(teams[teCurrentIndex]));
@@ -2549,14 +3195,14 @@ function saveCurrentTeam(): void {
 
   // 验证至少一个宠物
   if (!teWorkingTeam.pets.some(s => s !== null)) {
-    alert('请至少配置一个宠物后再保存');
+    showAlert('请至少配置一个宠物后再保存');
     return;
   }
 
   teWorkingTeam.is_battle_ready = teWorkingTeam.pets.some(s => s !== null);
   teams[teCurrentIndex] = JSON.parse(JSON.stringify(teWorkingTeam));
   saveTeams();
-  renderTeamList();
+  showAlert('队伍已保存');
 }
 
 /** 返回队伍列表 */
@@ -2566,7 +3212,14 @@ function backToTeamList(): void {
     const original = JSON.stringify(teams[teCurrentIndex].pets);
     const current = JSON.stringify(teWorkingTeam.pets);
     if (original !== current) {
-      if (!confirm('有未保存的修改，确定返回吗？')) return;
+      showConfirm('有未保存的修改，确定返回吗？', () => {
+        teWorkingTeam = null;
+        teSelectedSlot = null;
+        teSelectedPetId = null;
+        teTempConfig = null;
+        renderTeamList();
+      });
+      return;
     }
   }
   teWorkingTeam = null;
@@ -2612,32 +3265,32 @@ function validateSkill(obj: any): obj is Skill {
 /** 导出宠物 */
 async function exportPets(): Promise<void> {
   if (!window.electronAPI?.saveFileDialog) {
-    alert('导出功能仅在 Electron 环境下可用');
+    showAlert('导出功能仅在 Electron 环境下可用');
     return;
   }
   if (pets.length === 0) {
-    alert('没有宠物数据可导出');
+    showAlert('没有宠物数据可导出');
     return;
   }
   const packed = DataPack.pack(pets);
   const result = await window.electronAPI.saveFileDialog('宠物图鉴导出.petsim', packed);
   if (!result.success) {
     // 用户取消不算错误
-    if (result.error !== '取消保存') alert('导出失败: ' + (result.error || '未知错误'));
+    if (result.error !== '取消保存') showAlert('导出失败: ' + (result.error || '未知错误'));
   }
 }
 
 /** 导入宠物 */
 async function importPets(): Promise<void> {
   if (!window.electronAPI?.openFileDialog) {
-    alert('导入功能仅在 Electron 环境下可用');
+    showAlert('导入功能仅在 Electron 环境下可用');
     return;
   }
 
   // 第1步：选择文件
   const result = await window.electronAPI.openFileDialog();
   if (!result.success) {
-    if (result.error !== '取消选择') alert('读取文件失败: ' + (result.error || '未知错误'));
+    if (result.error !== '取消选择') showAlert('读取文件失败: ' + (result.error || '未知错误'));
     return;
   }
   if (!result.content) return;
@@ -2647,16 +3300,16 @@ async function importPets(): Promise<void> {
   try {
     imported = DataPack.unpack(result.content);
   } catch {
-    alert('导入失败：文件格式不正确，无法解析。现有数据未受影响。');
+    showAlert('导入失败：文件格式不正确，无法解析。现有数据未受影响。');
     return;
   }
   if (!Array.isArray(imported)) {
-    alert('导入失败：数据格式不正确（应为宠物数组）。现有数据未受影响。');
+    showAlert('导入失败：数据格式不正确（应为宠物数组）。现有数据未受影响。');
     return;
   }
   const list = imported as any[];
   if (list.length === 0) {
-    alert('导入失败：文件中没有宠物数据。现有数据未受影响。');
+    showAlert('导入失败：文件中没有宠物数据。现有数据未受影响。');
     return;
   }
 
@@ -2667,7 +3320,7 @@ async function importPets(): Promise<void> {
     }
   }
   if (invalid.length > 0) {
-    alert(`导入失败：以下宠物数据不完整，已全部取消。现有数据未受影响。\n${invalid.join('\n')}`);
+    showAlert(`导入失败：以下宠物数据不完整，已全部取消。现有数据未受影响。\n${invalid.join('\n')}`);
     return;
   }
 
@@ -2675,46 +3328,46 @@ async function importPets(): Promise<void> {
   const msg = pets.length > 0
     ? `将导入 ${list.length} 只宠物，清空并替换现有的 ${pets.length} 只。确定继续吗？`
     : `将导入 ${list.length} 只宠物。确定继续吗？`;
-  if (!confirm(msg)) return;
-
-  // 第4步：清空 + 写入
-  pets = list.map(p => ({
-    ...p,
-    willpower_element: p.willpower_element || null,
-  }));
-  saveData('pets', pets);
-  renderPetList();
-  alert(`导入成功！已替换为 ${pets.length} 只宠物`);
+  showConfirm(msg, () => {
+    // 第4步：清空 + 写入
+    pets = list.map(p => ({
+      ...p,
+      willpower_element: p.willpower_element || null,
+    }));
+    saveData('pets', pets);
+    renderPetList();
+    showAlert(`导入成功！已替换为 ${pets.length} 只宠物`);
+  });
 }
 
 /** 导出技能 */
 async function exportSkills(): Promise<void> {
   if (!window.electronAPI?.saveFileDialog) {
-    alert('导出功能仅在 Electron 环境下可用');
+    showAlert('导出功能仅在 Electron 环境下可用');
     return;
   }
   if (skills.length === 0) {
-    alert('没有技能数据可导出');
+    showAlert('没有技能数据可导出');
     return;
   }
   const packed = DataPack.pack(skills);
   const result = await window.electronAPI.saveFileDialog('技能图鉴导出.petsim', packed);
   if (!result.success) {
-    if (result.error !== '取消保存') alert('导出失败: ' + (result.error || '未知错误'));
+    if (result.error !== '取消保存') showAlert('导出失败: ' + (result.error || '未知错误'));
   }
 }
 
 /** 导入技能 */
 async function importSkills(): Promise<void> {
   if (!window.electronAPI?.openFileDialog) {
-    alert('导入功能仅在 Electron 环境下可用');
+    showAlert('导入功能仅在 Electron 环境下可用');
     return;
   }
 
   // 第1步：选择文件
   const result = await window.electronAPI.openFileDialog();
   if (!result.success) {
-    if (result.error !== '取消选择') alert('读取文件失败: ' + (result.error || '未知错误'));
+    if (result.error !== '取消选择') showAlert('读取文件失败: ' + (result.error || '未知错误'));
     return;
   }
   if (!result.content) return;
@@ -2724,16 +3377,16 @@ async function importSkills(): Promise<void> {
   try {
     imported = DataPack.unpack(result.content);
   } catch {
-    alert('导入失败：文件格式不正确，无法解析。现有数据未受影响。');
+    showAlert('导入失败：文件格式不正确，无法解析。现有数据未受影响。');
     return;
   }
   if (!Array.isArray(imported)) {
-    alert('导入失败：数据格式不正确（应为技能数组）。现有数据未受影响。');
+    showAlert('导入失败：数据格式不正确（应为技能数组）。现有数据未受影响。');
     return;
   }
   const list = imported as any[];
   if (list.length === 0) {
-    alert('导入失败：文件中没有技能数据。现有数据未受影响。');
+    showAlert('导入失败：文件中没有技能数据。现有数据未受影响。');
     return;
   }
 
@@ -2744,7 +3397,7 @@ async function importSkills(): Promise<void> {
     }
   }
   if (invalid.length > 0) {
-    alert(`导入失败：以下技能数据不完整，已全部取消。现有数据未受影响。\n${invalid.join('\n')}`);
+    showAlert(`导入失败：以下技能数据不完整，已全部取消。现有数据未受影响。\n${invalid.join('\n')}`);
     return;
   }
 
@@ -2752,13 +3405,13 @@ async function importSkills(): Promise<void> {
   const msg = skills.length > 0
     ? `将导入 ${list.length} 个技能，清空并替换现有的 ${skills.length} 个。确定继续吗？`
     : `将导入 ${list.length} 个技能。确定继续吗？`;
-  if (!confirm(msg)) return;
-
-  // 第4步：清空 + 写入
-  skills = list.map(s => ({ ...s, tags: s.tags || [] }));
-  saveData('skills', skills);
-  renderSkillList();
-  alert(`导入成功！已替换为 ${skills.length} 个技能`);
+  showConfirm(msg, () => {
+    // 第4步：清空 + 写入
+    skills = list.map(s => ({ ...s, tags: s.tags || [] }));
+    saveData('skills', skills);
+    renderSkillList();
+    showAlert(`导入成功！已替换为 ${skills.length} 个技能`);
+  });
 }
 
 // ===== 全局注册 =====
@@ -2768,6 +3421,8 @@ async function importSkills(): Promise<void> {
 (window as any).savePet = savePet;
 (window as any).showPetForm = showPetForm;
 (window as any).closeModal = closeModal;
+(window as any).showConfirm = showConfirm;
+(window as any).showAlert = showAlert;
 (window as any).showSkillForm = showSkillForm;
 (window as any).editSkill = editSkill;
 (window as any).deleteSkill = deleteSkill;
@@ -2803,8 +3458,7 @@ async function importSkills(): Promise<void> {
 (window as any).teAddTalent = teAddTalent;
 (window as any).teRemoveTalent = teRemoveTalent;
 (window as any).teOnConfigChange = teOnConfigChange;
-(window as any).teAddPetToTeam = teAddPetToTeam;
-(window as any).teSaveSlotConfig = teSaveSlotConfig;
+(window as any).teSavePetConfig = teSavePetConfig;
 (window as any).teNavUp = teNavUp;
 (window as any).teNavDown = teNavDown;
 (window as any).saveCurrentTeam = saveCurrentTeam;
