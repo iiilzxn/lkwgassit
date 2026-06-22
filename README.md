@@ -1,6 +1,10 @@
 # 宠物对战模拟器
 
 > 回合制宠物对战模拟器 — 基于洛克王国（Roco Kingdom）游戏机制
+<img src="./data/img1.jpg">
+<img src="./data/img2.jpg">
+<img src="./data/img3.jpg">
+<img src="./data/img4.jpg">
 
 **🤖 此项目 100% 由 AI辅助开发完成。**
 
